@@ -48,7 +48,7 @@ We formally disprove `OMA.S_mo_138495.main` (`OMA.disproof`) at the smallest odd
 python3 scripts/01_verify_artifact.py lean/mo-138495.lean lean/OMAStatements/S_mo_138495.lean reports/verification_report.json
 
 
-# 3. Recompile paper/main.pdf from LaTeX source (requires tectonic)
+# 2. Recompile paper/main.pdf from LaTeX source (requires tectonic)
 python3 scripts/04_build_paper.py paper/main.tex
 ```
 
