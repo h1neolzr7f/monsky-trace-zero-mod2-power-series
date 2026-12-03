@@ -1,0 +1,146 @@
+{
+  "paper_review_checks": [
+    {
+      "check": "Claim-Evidence: Proof SHA-256 digest (676eea6a2e34f131d6e0ee5ab59e0592f70b94910e372438a2932c2c336d6c6a)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Statement SHA-256 digest (14cbf62e87eaf993d83777ccdb00841b27e46795bb47d78e384e80a4d94cb349)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean lines (1{,}247)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Lean bytes (55{,}834)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Statement lines (65)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Statement bytes (2{,}561)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Theorem/lemma count (57)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Definition count (9)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Instance count (1)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Truncation degree (4{,}000)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Witness nonzero terms (137)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Witness part0 terms (53)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Witness part2 terms (84)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Total odd pairs checked (455)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Paired interior T count (430)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: F2 factorizations tested (32)",
+      "pass": true
+    },
+    {
+      "check": "Claim-Evidence: Non-membership F2 rank (65)",
+      "pass": true
+    },
+    {
+      "check": "Lean declaration traceability (39 declarations)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "Zero spaces inside \\code{} / \\tcode{}",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "Attribution & scope honesty: credits Paul Monsky, @dmooney, cites MO 131653, clarifies inclusive vs disjoint reading",
+      "pass": true
+    },
+    {
+      "check": "Locked 8-author ORCID roster present in main.tex (including zorda)",
+      "pass": true,
+      "missing": []
+    },
+    {
+      "check": "LaTeX zero severe Overfull hbox (>10pt)",
+      "pass": true,
+      "hits": []
+    },
+    {
+      "check": "LaTeX zero Undefined refs/citations",
+      "pass": true,
+      "hits": []
+    }
+  ],
+  "zenodo_readiness_audit": {
+    "score": 100.0,
+    "badge": "READY",
+    "dimensions": {
+      "metadata_40pct": {
+        "score": 100.0,
+        "checks": {
+          ".zenodo.json exists": true,
+          ".zenodo.json valid schema": true,
+          "CITATION.cff exists": true,
+          "LICENSE exists": true,
+          "README.md exists": true
+        }
+      },
+      "structure_25pct": {
+        "score": 100.0,
+        "checks": {
+          "README entry point clear": true,
+          "Ordered scripts/ present": true,
+          "Separated lean/ & paper/ & reports/": true,
+          "No junk files": true,
+          ".gitignore present": true
+        }
+      },
+      "reproducibility_20pct": {
+        "score": 100.0,
+        "checks": {
+          "lean-toolchain pinned": true,
+          "lakefile.toml present": true,
+          "No hardcoded absolute paths": true,
+          "Makefile / workflow present": true
+        },
+        "abs_path_files": []
+      },
+      "content_15pct": {
+        "score": 100.0,
+        "checks": {
+          "Repo size < 100MB": true,
+          "Zero secrets/tokens detected": true
+        },
+        "secret_hits": [],
+        "total_bytes": 5579621
+      }
+    }
+  }
+}

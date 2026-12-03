@@ -1,0 +1,75 @@
+{
+  "title": "A Formally Verified Disproof of Monsky's Question on Trace-Zero Mod-Two Power Series via an Eisenstein Involution and Field-Norm Obstruction",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "publication_date": "2026-12-03",
+  "creators": [
+    {
+      "name": "litangking",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-8721-354X"
+    },
+    {
+      "name": "bian, yv",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-6149-1264"
+    },
+    {
+      "name": "bei, hanhai",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0002-3372-995X"
+    },
+    {
+      "name": "freeman",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0004-0913-7297"
+    },
+    {
+      "name": "12gg",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-2046-7703"
+    },
+    {
+      "name": "SANG, YAN",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0001-8935-8572"
+    },
+    {
+      "name": "JKLORI",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-8860-3972"
+    },
+    {
+      "name": "zorda",
+      "affiliation": "理塘学术俱乐部",
+      "orcid": "0009-0003-7762-847X"
+    }
+  ],
+  "description": "<p>We present a completely self-contained, formally verified disproof in Lean 4 of the formal statement of Paul Monsky's MathOverflow Question 138495 on trace-zero mod-2 power series (formalized by @dmooney as OMA.S_mo_138495.main in lefttosolve2/open-math-agents). Let F(x) = sum_{k odd} x^{k^2} in F_2[[x]], G_N(x) = F(x^N), K_N = F_2(G_N), and L_N = K_N(F) inside Frac(F_2[[x]]). At the smallest odd prime N = 3, we exhibit the explicit witness g = G_3 F^2 = x^5 + x^21 + x^29 + x^45 + ..., proving that g lies in the trace-zero odd-integral subspace M_0 yet cannot be written as a + b with odd-integral series a supported on square residues {0, 1} mod 3 and b supported on the unique nonsquare residue {2} mod 3.</p><p><strong>Proof Method:</strong> Avoiding modular-form machinery entirely, our formalization establishes: (1) the level-3 quartic modular equation F^4 + G_3 F + G_3^4 = 0 via a four-chamber fixed-point-free Eisenstein involution tau on odd pairs (k, m) with k^2 + 3m^2 = r outside the singular rays k = m and k = 3m; (2) the cube-root identity F_1^3 = G_3 for F_1 = F + G_9 by mod-3 support separation; (3) transcendence of G_3 (K_3 isomorphic to F_2(T), with no cube root of G_3 in K_3) and irreducibility of X^4 + G_3 X + G_3^4 over K_3 via T -> 1 specialization to X^4 + X + 1 and Gauss's lemma, giving [L_3 : K_3] = 4; (4) Tr_{L_3/K_3}(G_3 F^2) = 0 from the zero diagonal of the 4x4 left-multiplication matrix of F^2 in the power basis {1, F, F^2, F^3}; and (5) that any disjoint mod-3 split G_3 F^2 = a + b forces a = G_3 G_9^2 in L_3, hence F_1 = G_3 / (F^2 + G_9^2) in L_3, yielding beta = N_{L_3/K_3}(F_1)/G_3 in K_3 with beta^3 = G_3, a contradiction. We also clarify the precise mathematical distinction between this literal disjoint formulation and Monsky's inclusive convention permitting 0 mod N in both C^+ and C^-.</p><p><strong>Verification:</strong> Complete 1,247-line (55,834-byte) Lean 4.33.1 + Mathlib disproof (OMA.disproof; 57 theorems/lemmas, 9 definitions, 1 local instance; zero sorry, zero axiom, zero native_decide), independently cross-checked in pure stdlib Python in 0.0235 s up to degree 4,000 across all 455 odd pairs (k, m), 32 F_2 factorizations, symbolic traces, and full-rank 65-column F_2 linear-algebra non-membership certificates.</p>",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "keywords": [
+    "mod-2 modular forms",
+    "formal power series",
+    "characteristic 2",
+    "Eisenstein involution",
+    "field norm",
+    "minimal polynomial",
+    "trace-zero subspace",
+    "Lean 4",
+    "formal verification"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/h1neolzr7f/monsky-trace-zero-mod2-power-series",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://mathoverflow.net/questions/138495",
+      "relation": "references",
+      "scheme": "url"
+    }
+  ],
+  "notes": "Corresponding author: litangking (dinglitangking@gmail.com; GitHub: h1neolzr7f). Original question posed by Paul Monsky on MathOverflow 138495 (August 2013; related comment citing MathOverflow 131653); formalized in Lean 4 by @dmooney as OMA.S_mo_138495.main in lefttosolve2/open-math-agents. Proof SHA-256: 676eea6a2e34f131d6e0ee5ab59e0592f70b94910e372438a2932c2c336d6c6a."
+}

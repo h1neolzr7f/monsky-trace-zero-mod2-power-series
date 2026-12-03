@@ -1,0 +1,269 @@
+{
+  "generated_at_utc": "2026-12-03T07:00:42Z",
+  "problem_id": "mo-138495",
+  "lefttosolve_primary_audit": {
+    "upstream_commit_checked": "29f946d4efcaf4e1e9ed52160fa9005c7bcde8b3",
+    "statement_exists_on_main": true,
+    "proof_merged_on_main": false,
+    "competing_pending_prs": {},
+    "pending_as_of": "2026-12-03T05:09:19.345Z"
+  },
+  "zenodo_records": [
+    {
+      "query": "\"Monsky\" \"trace-zero\" \"power series\"",
+      "doi": "10.5281/zenodo.20388451",
+      "title": "The SATOR Matrix - Bi-Trace Decomposition of the Golden-Plastic Compositum. Canonical projections, norm/trace separation, cyclic plastic modes, and the mixed sector.",
+      "publication_date": "2026-05-26",
+      "creators": [
+        "Somma, Massimo Michele Edoardo"
+      ]
+    },
+    {
+      "query": "\"Monsky\" \"trace-zero\" \"power series\"",
+      "doi": "10.5281/zenodo.24364041",
+      "title": "Quantitative norm paving over finite-index subfactors",
+      "publication_date": "2026-11-19",
+      "creators": [
+        "Lupini, Martino"
+      ]
+    },
+    {
+      "query": "\"Monsky\" \"trace-zero\" \"power series\"",
+      "doi": "10.3217/jucs-008-12-1040",
+      "title": "On the Simplification of HD0L Power Series",
+      "publication_date": "2002-12-28",
+      "creators": [
+        "Honkala, Juha"
+      ]
+    },
+    {
+      "query": "\"Monsky\" \"trace-zero\" \"power series\"",
+      "doi": "10.1112/plms/s2-2.1.470",
+      "title": "Covariants of Power Series",
+      "publication_date": "1905-01-01",
+      "creators": [
+        "Wright, J. E."
+      ]
+    },
+    {
+      "query": "\"Monsky\" \"trace-zero\" \"power series\"",
+      "doi": "10.5281/zenodo.10171720",
+      "title": "An interpolating power series",
+      "publication_date": "2013-01-25",
+      "creators": [
+        "Guyker, James"
+      ]
+    },
+    {
+      "query": "\"Monsky\" \"trace-zero\" \"power series\"",
+      "doi": "10.1080/14786440308636811",
+      "title": "XXXVII. Reversion of power series",
+      "publication_date": "1910-03-01",
+      "creators": [
+        "Van Orstrand, C. E."
+      ]
+    },
+    {
+      "query": "\"Monsky\" \"trace-zero\" \"power series\"",
+      "doi": "10.5281/zenodo.22817958",
+      "title": "Proof artifacts for exact area-range minima in the quantitative Monsky problem",
+      "publication_date": "2026-09-18",
+      "creators": [
+        "Li, Muxi"
+      ]
+    },
+    {
+      "query": "\"Monsky\" \"trace-zero\" \"power series\"",
+      "doi": "10.15587/1729-4061.2020.193470",
+      "title": "CALCULATION OF THE GREEN'S FUNCTION OF BOUNDARY VALUE PROBLEMS FOR LINEAR ORDINARY DIFFERENTIAL EQUATIONS",
+      "publication_date": "2020-02-29",
+      "creators": [
+        "Irina Belyaeva",
+        "Nikalay Chekanov",
+        "Natalia Chekanova",
+        "Igor Kirichenko"
+      ]
+    },
+    {
+      "query": "mo-138495",
+      "doi": "10.3390/coatings9020085",
+      "title": "Design of Highly Active Electrodes for Hydrogen Evolution Reaction Based on Mo-Rich Alloys Electrodeposited from Ammonium Acetate Bath",
+      "publication_date": "2019-01-30",
+      "creators": [
+        "Vernickaite Edita",
+        "Bersirova Oksana",
+        "Cesiulis Henrikas",
+        "Tsyntsaru Natalia"
+      ]
+    },
+    {
+      "query": "mo-138495",
+      "doi": "10.5281/zenodo.13986574",
+      "title": "FrancescSerratosa/MO-NanoDatabase: MO-NanoDatabase",
+      "publication_date": "2024-10-24",
+      "creators": [
+        "Serratosa, Francesc",
+        "Segura Alabart, Natàlia"
+      ]
+    },
+    {
+      "query": "mo-138495",
+      "doi": "10.1002/ardp.18691880327",
+      "title": "Wa-mo, Bamboo muchroom, Than-mo",
+      "publication_date": "1869-01-01",
+      "creators": [
+        "Köhler,"
+      ]
+    },
+    {
+      "query": "mo-138495",
+      "doi": "10.5281/zenodo.17064950",
+      "title": "Wandecairang/2025-Mo-RAC: Data Mo RAC",
+      "publication_date": "2025-09-05",
+      "creators": [
+        "Wandecairang",
+        "Michael Short"
+      ]
+    },
+    {
+      "query": "mo-138495",
+      "doi": "10.5281/zenodo.24539587",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-11-25",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-138495",
+      "doi": "10.5281/zenodo.10401296",
+      "title": "Mo-BiVo4",
+      "publication_date": "2023-12-18",
+      "creators": [
+        "Beranek, Radim",
+        "Streb, Carsten"
+      ]
+    },
+    {
+      "query": "mo-138495",
+      "doi": "10.5281/zenodo.24756832",
+      "title": "MO-ERNAO",
+      "publication_date": "2026-12-02",
+      "creators": [
+        "Sanjalawe, Yousef"
+      ]
+    },
+    {
+      "query": "mo-138495",
+      "doi": "10.5281/zenodo.3756201",
+      "title": "Anomalous datasets for 6UG0 and 6VXT",
+      "publication_date": "2020-04-17",
+      "creators": [
+        "Kang, Wonchull",
+        "Lee, Chi Chung",
+        "Jasniewski, Andrew J",
+        "Ribbe, Markus W"
+      ]
+    }
+  ],
+  "arxiv_preprints": [
+    {
+      "query": "au:Monsky AND all:\"mod 2 modular forms\"",
+      "id": "http://arxiv.org/abs/1610.07058v1",
+      "title": "A Hecke algebra attached to mod 2 modular forms of level 5",
+      "published": "2016-10-22",
+      "authors": [
+        "Paul Monsky"
+      ]
+    },
+    {
+      "query": "au:Monsky AND all:\"mod 2 modular forms\"",
+      "id": "http://arxiv.org/abs/1508.07523v2",
+      "title": "A Hecke algebra attached to mod 2 modular forms of level 3",
+      "published": "2015-08-30",
+      "authors": [
+        "Paul Monsky"
+      ]
+    },
+    {
+      "query": "au:Monsky AND all:\"mod 2 modular forms\"",
+      "id": "http://arxiv.org/abs/1603.03910v1",
+      "title": "A characteristic 2 recurrence related to $U_3$, with a Hecke algebra application",
+      "published": "2016-03-12",
+      "authors": [
+        "Paul Monsky"
+      ]
+    },
+    {
+      "query": "au:Monsky AND all:\"mod 2 modular forms\"",
+      "id": "http://arxiv.org/abs/1612.01599v1",
+      "title": "A characteristic 2 recurrence related to $U_{5}$, with a Hecke algebra application",
+      "published": "2016-12-06",
+      "authors": [
+        "Paul Monsky"
+      ]
+    },
+    {
+      "query": "au:Monsky AND all:\"mod 2 modular forms\"",
+      "id": "http://arxiv.org/abs/1703.04193v1",
+      "title": "Generators and relations for the shallow mod 2 Hecke algebra in levels $Γ_{0}(3)$ and $Γ_{0}(5)$",
+      "published": "2017-03-12",
+      "authors": [
+        "Paul Monsky"
+      ]
+    }
+  ],
+  "openalex_works": [
+    {
+      "title": "A Hecke algebra attached to mod 2 modular forms of level 3",
+      "year": 2015,
+      "doi": "https://doi.org/10.48550/arxiv.1508.07523",
+      "authors": [
+        "Paul Monsky"
+      ]
+    },
+    {
+      "title": "A Hecke algebra attached to mod 2 modular forms of level 5",
+      "year": 2016,
+      "doi": "https://doi.org/10.48550/arxiv.1610.07058",
+      "authors": [
+        "Paul Monsky"
+      ]
+    },
+    {
+      "title": "Newforms mod 𝑝 in squarefree level with applications to Monsky’s Hecke-stable filtration",
+      "year": 2019,
+      "doi": "https://doi.org/10.1090/btran/35",
+      "authors": [
+        "Shaunak V. Deo",
+        "Anna Medvedovsky"
+      ]
+    },
+    {
+      "title": "Mod-2 Hecke algebras of level 3 and 5",
+      "year": 2024,
+      "doi": "https://doi.org/10.1007/s00029-024-00961-3",
+      "authors": [
+        "Shaunak V. Deo",
+        "Anna Medvedovsky"
+      ]
+    },
+    {
+      "title": "Newforms mod p in squarefree level with applications to Monsky's Hecke-stable filtrations (with an appendix by Alexandru Ghitza)",
+      "year": 2018,
+      "doi": null,
+      "authors": [
+        "Shaunak V. Deo",
+        "Anna Medvedovsky"
+      ]
+    },
+    {
+      "title": "Generators and relations for the shallow mod 2 Hecke algebra in levels $Γ_{0}(3)$ and $Γ_{0}(5)$",
+      "year": 2017,
+      "doi": "https://doi.org/10.48550/arxiv.1703.04193",
+      "authors": [
+        "Paul Monsky"
+      ]
+    }
+  ]
+}

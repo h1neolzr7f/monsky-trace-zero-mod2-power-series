@@ -1,0 +1,167 @@
+{
+  "generated_at_utc": "2026-12-03T07:00:42Z",
+  "problem_id": "mo-138495",
+  "polarity": "disproof",
+  "proof_sha256": "676eea6a2e34f131d6e0ee5ab59e0592f70b94910e372438a2932c2c336d6c6a",
+  "statement_sha256": "14cbf62e87eaf993d83777ccdb00841b27e46795bb47d78e384e80a4d94cb349",
+  "static_hygiene": {
+    "proof_sha256": "676eea6a2e34f131d6e0ee5ab59e0592f70b94910e372438a2932c2c336d6c6a",
+    "statement_sha256": "14cbf62e87eaf993d83777ccdb00841b27e46795bb47d78e384e80a4d94cb349",
+    "lines": 1247,
+    "bytes": 55834,
+    "statement_lines": 65,
+    "statement_bytes": 2561,
+    "theorem_and_lemma_count": 57,
+    "definition_and_structure_count": 9,
+    "instance_count": 1,
+    "forbidden_token_hits": {
+      "sorry": 0,
+      "admit": 0,
+      "axiom": 0,
+      "native_decide": 0,
+      "unsafe": 0,
+      "extern": 0,
+      "implemented_by": 0,
+      "partial": 0
+    },
+    "has_exact_disproof_signature": true
+  },
+  "power_series_verification": {
+    "truncation_degree": 4000,
+    "quartic_relation_F4_G3F_G34_zero": true,
+    "cube_root_identity_F1_cube_eq_G3": true,
+    "support_G3_mod3_zero": true,
+    "support_G9_mod3_zero": true,
+    "support_F1_mod3_one": true,
+    "witness_g_nonzero_terms_below_D": 137,
+    "witness_g_all_exponents_odd": true,
+    "witness_g_all_exponents_5_mod_8": true,
+    "witness_part0_nonzero_terms_below_D": 53,
+    "witness_part2_nonzero_terms_below_D": 84,
+    "witness_part0_all_0_mod_3": true,
+    "witness_part2_all_2_mod_3": true,
+    "leading_exponents": {
+      "F": [
+        1,
+        9,
+        25,
+        49,
+        81,
+        121,
+        169,
+        225
+      ],
+      "G3": [
+        3,
+        27,
+        75,
+        147,
+        243,
+        363,
+        507,
+        675
+      ],
+      "G9": [
+        9,
+        81,
+        225,
+        441,
+        729,
+        1089
+      ],
+      "F1": [
+        1,
+        25,
+        49,
+        121,
+        169,
+        289,
+        361,
+        529
+      ],
+      "G3_F_sq": [
+        5,
+        21,
+        29,
+        45,
+        53,
+        93,
+        101,
+        149
+      ],
+      "G3_G9_sq": [
+        21,
+        45,
+        93,
+        189,
+        237,
+        261,
+        309,
+        381
+      ],
+      "G3_F1_sq": [
+        5,
+        29,
+        53,
+        101,
+        149,
+        173,
+        197,
+        245
+      ]
+    }
+  },
+  "eisenstein_involution_verification": {
+    "max_r_checked": 4000,
+    "total_odd_pairs_checked": 455,
+    "diagonal_A_count_k_eq_m": 16,
+    "diagonal_B_count_k_eq_3m": 9,
+    "interior_T_count_paired_by_tau": 430,
+    "tau_fixed_point_free_involution_all_r": true,
+    "chamber_transitions": {
+      "1a->2a": 76,
+      "1b->1b": 134,
+      "2a->1a": 76,
+      "2b->2b": 144
+    }
+  },
+  "irreducibility_and_trace_verification": {
+    "X4_plus_X_plus_1_irreducible_over_F2": true,
+    "factorizations_tested_over_F2": 32,
+    "power_basis_traces": {
+      "1": "0",
+      "F": "0",
+      "F^2": "0",
+      "F^3": "G3"
+    },
+    "F_sq_left_mul_diagonal": [
+      "0",
+      "0",
+      "0",
+      "0"
+    ],
+    "trace_G3_F_sq_is_zero": true
+  },
+  "non_membership_linear_algebra_certificate": {
+    "max_G3_polynomial_degree_tested": 12,
+    "truncation_degree": 4000,
+    "base_columns_count": 52,
+    "base_columns_F2_rank": 52,
+    "F1_augmented_columns_count": 65,
+    "F1_augmented_F2_rank": 65,
+    "F1_nullspace_dim": 0,
+    "G3_G9_sq_augmented_columns_count": 65,
+    "G3_G9_sq_augmented_F2_rank": 65,
+    "G3_G9_sq_nullspace_dim": 0,
+    "certifies_no_L3_relation_up_to_degree": 12
+  },
+  "timings_sec": {
+    "hygiene": 0.0131,
+    "power_series_mod_x4000": 0.0006,
+    "eisenstein_involution": 0.0051,
+    "irreducibility_and_traces": 0.0001,
+    "non_membership_f2_linalg": 0.0046,
+    "total": 0.0235
+  },
+  "all_checks_passed": true
+}

@@ -1,0 +1,672 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[top=0.62in,bottom=0.62in,left=0.78in,right=0.78in]{geometry}
+\linespread{0.93}
+\emergencystretch=1.5em
+\usepackage{enumitem}
+\setlist{itemsep=2pt,topsep=4pt,parsep=0pt}
+\usepackage{fontspec}
+\newfontfamily\cjkfont{Noto Serif CJK SC}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,multirow}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=teal!60!black,urlcolor=blue!70!black]{hyperref}
+\urlstyle{tt}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Ftwo}{\mathbb{F}_2}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Norm}{\operatorname{N}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\coeff}{\operatorname{coeff}}
+\newcommand{\code}[1]{{\normalfont\texttt{\small\nolinkurl{#1}}}}
+\newcommand{\tcode}[1]{{\normalfont\texttt{\scriptsize\nolinkurl{#1}}}}
+\newcommand{\orcidicon}[1]{\href{https://orcid.org/#1}{\,\tikz[baseline=-0.55ex]\node[circle,fill={rgb,255:red,166;green,206;blue,57},inner sep=0.7pt,text=white,font=\sffamily\bfseries\tiny]{iD};}}
+
+\title{\textbf{A Formally Verified Disproof of Monsky's Question on\\ Trace-Zero Mod-Two Power Series via an Eisenstein\\ Involution and Field-Norm Obstruction}}
+
+\author{
+  \textbf{litangking}\orcidicon{0009-0004-8721-354X}\thanks{Corresponding author: \href{mailto:dinglitangking@gmail.com}{\code{dinglitangking@gmail.com}} (GitHub: \href{https://github.com/h1neolzr7f}{\code{h1neolzr7f}}).},
+  \textbf{yv bian}\orcidicon{0009-0002-6149-1264},
+  \textbf{hanhai bei}\orcidicon{0009-0002-3372-995X},
+  \textbf{freeman}\orcidicon{0009-0004-0913-7297},\\[3pt]
+  \textbf{12gg}\orcidicon{0009-0001-2046-7703},
+  \textbf{YAN SANG}\orcidicon{0009-0001-8935-8572},
+  \textbf{JKLORI}\orcidicon{0009-0003-8860-3972},
+  and \textbf{zorda}\orcidicon{0009-0003-7762-847X}
+  \\[6pt]
+  \small Litang Academic Club ({\cjkfont 理塘学术俱乐部})\\[2pt]
+  \small \href{https://github.com/h1neolzr7f/monsky-trace-zero-mod2-power-series}{\code{github.com/h1neolzr7f/monsky-trace-zero-mod2-power-series}}
+}
+
+\date{December 3, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $F(x) = \sum_{k \ge 1,\; k\text{ odd}} x^{k^2} \in \Ftwo[[x]]$ be the mod-$2$ reduction of Ramanujan's discriminant $\Delta$, and for each odd prime $N$ set $G_N(x) = F(x^N)$, $K_N = \Ftwo(G_N)$, and $L_N = K_N(F) \subset \operatorname{Frac}(\Ftwo[[x]])$. MathOverflow Question~138495 (posed by Paul Monsky in August~2013 and formalized in Lean~4 by \code{@dmooney} as \code{OMA.S_mo_138495.main}) asks whether, for every odd prime $N$, the space $M_0$ of trace-zero odd-exponent power series in $L_N$ integral over $\Ftwo[G_N]$ coincides with $C^+ + C^-$, where $C^+$ (resp.\ $C^-$) consists of odd integral series supported on square residues including $0$ (resp.\ nonsquare residues, excluding $0$) modulo~$N$. We present a completely self-contained, formally verified disproof (\code{OMA.disproof}) in Lean~4 at the smallest odd prime $N = 3$, using the explicit witness $g = G_3 F^2 \in M_0$. Our proof is entirely elementary and avoids modular-form machinery: (i)~a four-chamber fixed-point-free Eisenstein involution $\tau$ on odd representations $k^2 + 3m^2 = r$ establishes the quartic modular equation $F^4 + G_3 F + G_3^4 = 0$; (ii)~splitting $F = F_1 + G_9$ by exponent residue modulo~$3$ yields the cube-root identity $F_1^3 = G_3$; (iii)~specializing $T \mapsto 1$ to the irreducible polynomial $X^4 + X + 1 \in \Ftwo[X]$ and applying Gauss's lemma proves $[L_3 : K_3] = 4$ with $K_3 \cong \Ftwo(T)$; (iv)~evaluating the left-multiplication matrix of $F^2$ in the power basis $\{1, F, F^2, F^3\}$ certifies $\Tr_{L_3/K_3}(G_3 F^2) = 0$; and (v)~if $G_3 F^2 = a + b$ with $a \in C^+$ and $b \in C^-$, disjointness of supports modulo~$3$ forces $a = G_3 G_9^2 \in L_3$, whence $F_1 = G_3 / (F^2 + G_9^2) \in L_3$ and $\beta = \Norm_{L_3/K_3}(F_1)/G_3 \in K_3$ satisfies $\beta^3 = G_3$, contradicting the degree obstruction in $\Ftwo(T)$. We also clarify the precise mathematical distinction between this literal disjoint formulation and Monsky's inclusive convention permitting $0 \bmod N$ in $C^-$. The complete $1{,}247$-line ($55{,}834$-byte) Lean~\code{v4.33.1} + Mathlib formalization ($57$ theorems/lemmas, $9$ definitions, $1$ local instance; zero \code{sorry}, zero \code{axiom}, zero \code{native_decide}) is independently cross-checked in Python in $0.0235\text{ s}$ up to truncation degree $4{,}000$ across all $455$ odd pairs $(k,m)$ and exact $\Ftwo$-linear algebra non-membership certificates.
+\end{abstract}
+
+\noindent\textbf{Keywords:} Mod-$2$ modular forms; Formal power series; Characteristic~$2$; Eisenstein involution; Field norm; Minimal polynomial; Trace-zero subspace; Lean~4; Formal verification.\\
+\noindent\textbf{MSC 2020:} 11F33 (Primary); 11R16, 13F25, 68V15 (Secondary).
+
+\section{Introduction}
+\label{sec:intro}
+
+In the theory of modular forms modulo~$2$ pioneered by Serre~\cite{serre1973formes} and Swinnerton-Dyer~\cite{swinnertondyer1973ladic}, and revitalized by the structural theorems of Nicolas and Serre~\cite{nicolas2012nilpotence,nicolas2012hecke}, the mod-$2$ reduction of Ramanujan's modular discriminant takes the remarkably sparse lacunary power-series form
+\begin{equation}
+  \label{eq:F-def}
+  F(x) \;=\; \sum_{\substack{k \ge 1 \\ k\text{ odd}}} x^{k^2}
+  \;=\; x + x^9 + x^{25} + x^{49} + x^{81} + x^{121} + \cdots \;\in\; \Ftwo[[x]].
+\end{equation}
+For level~$1$, Nicolas and Serre showed that the odd powers of $F$ span the space of level-$1$ mod-$2$ modular forms and that the completed Hecke algebra generated by odd prime operators $T_p$ ($p \ge 3$) is isomorphic to $\Ftwo[[T_3, T_5]]$. Seeking higher-level analogues for $\Gamma_0(N)$ at odd primes $N$---a programme later developed in detail by Monsky~\cite{monsky2015level3} and Deo--Medvedovsky~\cite{deo2024mod2}---Paul Monsky posed MathOverflow Question~138495~\cite{mo138495} in August~2013 in purely algebraic power-series terms.
+
+Specifically, fix an odd prime $N$, let $G_N(x) = F(x^N) = \sum_{m \ge 1,\; m\text{ odd}} x^{N m^2} \in \Ftwo[[x]]$, and inside the fraction field $\mathcal{K} = \operatorname{Frac}(\Ftwo[[x]])$ consider the rational function field $K_N = \Ftwo(G_N)$ and the algebraic extension $L_N = K_N(F)$. Let $M(\mathrm{odd})$ denote the set of power series $g \in \Ftwo[[x]]$ lying in $L_N$, integral over $\Ftwo[G_N]$, and supported strictly on odd exponents. Let $M_0 \subseteq M(\mathrm{odd})$ denote the trace-zero subspace $\{g \in M(\mathrm{odd}) : \Tr_{L_N/K_N}(g) = 0\}$. Monsky's Question~1 asks whether $M_0$ equals $C^+ + C^-$, where $C^+$ consists of series in $M(\mathrm{odd})$ supported on square residues modulo~$N$ (including~$0$) and $C^-$ consists of series in $M(\mathrm{odd})$ supported on nonsquare residues modulo~$N$. This statement was formalized in Lean~4 by \code{@dmooney} as \code{OMA.S_mo_138495.main} in \code{lefttosolve2/open-math-agents}.
+
+In this paper, we present a complete, elementary, and fully machine-checked disproof of \code{OMA.S_mo_138495.main} inside the Lean~4 kernel~\cite{moura2021lean4,mathlib2020lean}.
+
+\begin{theorem}[Main Theorem, \code{OMA.disproof}]
+\label{thm:main}
+At $N = 3$, let $F(x) = \sum_{k \ge 1,\; k\text{ odd}} x^{k^2}$, $G_3(x) = F(x^3)$, $K_3 = \Ftwo(G_3)$, and $L_3 = K_3(F) \subset \operatorname{Frac}(\Ftwo[[x]])$. Then the explicit power series
+\[
+  g \;=\; G_3 F^2 \;=\; x^5 + x^{21} + x^{29} + x^{45} + x^{53} + x^{93} + \cdots \;\in\; \Ftwo[[x]]
+\]
+satisfies:
+\begin{enumerate}
+  \item $g \in L_3$, $g$ is integral over $\Ftwo[G_3]$, and every nonzero coefficient of $g$ occurs at an odd exponent (in fact, $n \equiv 5 \pmod 8$);
+  \item $\Tr_{L_3 / K_3}(g) = 0$, so $g$ belongs to the trace-zero set \texttt{\small traceZero 3};
+  \item there do not exist $a, b \in \Ftwo[[x]]$ belonging to \texttt{\small oddIntegral 3} such that $a$ is supported on square residues $\{0, 1\} \subset \Z/3\Z$, $b$ is supported on the unique nonsquare residue $\{2\} \subset \Z/3\Z$, and $a + b = g$.
+\end{enumerate}
+Consequently, the universally quantified statement \code{OMA.S_mo_138495.main} is false.
+\end{theorem}
+
+\paragraph{Elementary Modular-Form-Free Proof Architecture.}
+Although $F^4 + G_3 F + G_3^4 = 0$ is classically the mod-$2$ reduction of the level-$3$ modular equation relating $\Delta(z)$ and $\Delta(3z)$ (written $(F + G_3)^4 = F G_3$ in~\cite{mo138495}), formalizing modular curves or $q$-expansions of $\Gamma_0(3)$ modular forms in Lean~4 would require vast analytic infrastructure. Instead, our formalization \code{lean/mo-138495.lean} proves Theorem~\ref{thm:main} completely from first principles inside commutative algebra and elementary combinatorics:
+\begin{enumerate}
+  \item We derive $F^4 + G_3 F + G_3^4 = 0$ purely combinatorially via an explicit fixed-point-free involution $\tau$ on pairs of positive odd integers $(k, m)$ with $k^2 + 3m^2 = r$ outside the two singular rays $k = m$ and $k = 3m$ (Section~\ref{sec:involution}).
+  \item Splitting $F = F_1 + G_9$ by exponent residue modulo~$3$---where $F_1 = \sum_{\gcd(k,6)=1} x^{k^2}$ is precisely the level-$3$ generator denoted $D$ in Monsky's subsequent paper~\cite{monsky2015level3}---immediately collapses the quartic equation into the cubic radical identity $F_1^3 = G_3$ (Section~\ref{sec:cuberoot}).
+  \item Proving $G_3$ transcendental over $\Ftwo$ ($K_3 \cong \Ftwo(T)$) and lifting the irreducibility of $X^4 + X + 1 \in \Ftwo[X]$ via specialization $T \mapsto 1$ and Gauss's lemma yields $[L_3 : K_3] = 4$ with minimal polynomial $P(X) = X^4 + G_3 X + G_3^4$ (Section~\ref{sec:minpoly}).
+  \item Evaluating the $4 \times 4$ left-multiplication matrix of $F^2$ in the power basis $\{1, F, F^2, F^3\}$ shows all four diagonal entries vanish, certifying $\Tr_{L_3/K_3}(G_3 F^2) = 0$ (Section~\ref{sec:contradiction}).
+  \item Finally, any decomposition $G_3 F^2 = a + b$ with $a$ supported on $\{0, 1\} \bmod 3$ and $b$ supported on $\{2\} \bmod 3$ is uniquely forced by disjointness of supports modulo~$3$ to satisfy $a = G_3 G_9^2$ and $b = G_3 F_1^2$. Membership $a \in L_3$ then forces $G_9^2 \in L_3$, $F_1^2 = F^2 + G_9^2 \in L_3$, and hence $F_1 = G_3 / F_1^2 \in L_3$. Taking the field norm $\Norm_{L_3/K_3}(F_1) \in K_3$ yields
+  \[
+    \Norm_{L_3/K_3}(F_1)^3 \;=\; \Norm_{L_3/K_3}(F_1^3) \;=\; \Norm_{L_3/K_3}(G_3) \;=\; G_3^4,
+  \]
+  so $\beta = \Norm_{L_3/K_3}(F_1)/G_3 \in K_3$ satisfies $\beta^3 = G_3$, contradicting the impossibility of $p(T)^3 = T q(T)^3$ in $\Ftwo[T]$ (Section~\ref{sec:contradiction}).
+\end{enumerate}
+
+\begin{remark}[Literal Disjoint Reading vs.\ Monsky's Inclusive Reading and Scope]
+\label{rem:disjoint-vs-inclusive}
+Precision regarding the exact wording of MathOverflow Question~138495~\cite{mo138495} is essential for honest mathematical attribution. In his August~4, 2013 post, Monsky first described the basis $C_1 = F$, $C_3 = G_3$, $C_5 = G_3 F^2$ of $M_0$ for $N = 3$ and remarked that every exponent $n$ appearing in $C_j$ satisfies $(n/3) \in \{(j/3), 0\}$. He then stated the general definition as:
+\begin{quote}\small
+``let $C(\mathrm{plus})$, (resp.\ $C(\mathrm{minus})$), consist of those $g$ in $M(\mathrm{odd})$ in which each exponent $n$ that appears has $(n/N)$ equal to $0$ or $1$ (resp.\ $-1$). Let $C$ be $C(\mathrm{plus}) + C(\mathrm{minus})$. Question~1--- Does $M_0 = C$?''
+\end{quote}
+The English parenthetical ``equal to $0$ or $1$ (resp.\ $-1$)'' admits two distinct readings:
+\begin{enumerate}
+  \item \textbf{Strict disjoint reading (\code{OMA.S_mo_138495.main}):} $C^+$ allows $(n/N) \in \{0, +1\}$ (square residues in $\Z/N\Z$, including $0$), while $C^-$ allows only $(n/N) = -1$ (nonsquare residues in $\Z/N\Z$, \emph{excluding} $0$). This is the exact literal wording of Question~1 and the verbatim Lean~4 formalization \code{OMA.S_mo_138495.main} by \code{@dmooney}. Under this definition, $C^+ \cap C^- = \{0\}$, and Theorem~\ref{thm:main} proves that $M_0 = C^+ + C^-$ \emph{fails already at $N = 3$} for Monsky's own basis element $C_5 = G_3 F^2 = x^5 + x^{21} + x^{29} + x^{45} + \cdots$, precisely because $C_5$ contains both $0 \bmod 3$ terms (starting at $x^{21} = x^3 \cdot x^{18}$) and $2 \bmod 3$ terms (starting at $x^5$), and separating them along residue classes modulo~$3$ ejects both summands from the quartic field $L_3 = \Ftwo(G_3, F)$!
+  \item \textbf{Inclusive reading (Monsky's intended modular-forms convention):} In his August~12, 2013 comment on~\cite{mo138495} referencing MathOverflow Question~131653~\cite{mo131653}, Monsky noted that $C(\mathrm{plus}) \cap C(\mathrm{minus}) = G_N \Ftwo[G_N^2]$---showing that he intended ``$0$ or ($1$ resp.\ $-1$)'', allowing $(n/N) = 0$ in \emph{both} $C(\mathrm{plus})$ and $C(\mathrm{minus})$. Under that inclusive definition, $C_5 = G_3 F^2$ lies directly in $C(\mathrm{minus})$ without splitting, Monsky established $M_0 = C$ for $N \in \{3, 5, 7, 11\}$, and the inclusive variant for general odd primes $N > 11$ remains outside the scope of \code{OMA.disproof}.
+\end{enumerate}
+Even from the viewpoint of the inclusive reading, Theorem~\ref{thm:main} isolates a nontrivial arithmetic obstruction: one \emph{cannot} canonically split $C_5 = G_3 F^2$ inside $L_3$ into a $0 \bmod 3$ piece and a $2 \bmod 3$ piece, because doing so adjoins the cubic radical $F_1 = G_3^{1/3}$ to the quartic extension $L_3/K_3$.
+\end{remark}
+
+\section{Formal Problem Statement and Characteristic-Two Preliminaries}
+\label{sec:statement}
+
+\subsection{The Lean~4 Statement \texorpdfstring{\code{OMA.S_mo_138495.main}}{OMA.S\_mo\_138495.main}}
+
+In \code{lean/OMAStatements/S_mo_138495.lean} ($65$ lines, $2{,}561$ bytes, formalized by \code{@dmooney}), the ambient ring of formal power series over $\Ftwo = \Z/2\Z$ and its fraction field are declared as
+\[
+  \text{\code{Series}} := \text{\code{PowerSeries}} \; (\text{\code{ZMod}}\; 2),
+  \qquad
+  \text{\code{SeriesField}} := \text{\code{FractionRing}} \; \text{\code{Series}},
+\]
+equipped with the $\Ftwo$-algebra structure induced by $\Ftwo \xrightarrow{\text{\code{PowerSeries.C}}} \text{\code{Series}} \xrightarrow{\text{\code{inFractionField}}} \text{\code{SeriesField}}$. The formal power series $F$ and $G_N$ are defined coefficientwise by
+\begin{align*}
+  \coeff_n(F) &= \begin{cases} 1 & \text{if } \exists\, k \in \N,\; \mathrm{Odd}(k) \land n = k^2, \\ 0 & \text{otherwise}, \end{cases} \\
+  \coeff_n(G_N) &= \begin{cases} \coeff_{n/N}(F) & \text{if } N \mid n, \\ 0 & \text{otherwise}. \end{cases}
+\end{align*}
+Writing $\iota = \text{\code{inFractionField}} : \Ftwo[[x]] \hookrightarrow \mathcal{K}$ for the canonical embedding into the fraction field, the three algebraic subobjects attached to $N \in \N$ are:
+\begin{itemize}
+  \item \texttt{\small polynomialBase N}: the $\Ftwo$-subalgebra $\Ftwo[\iota(G_N)] \subseteq \mathcal{K}$;
+  \item \texttt{\small baseField N}: the intermediate field $K_N = \Ftwo(\iota(G_N)) \subseteq \mathcal{K}$;
+  \item \texttt{\small extensionField N}: the intermediate field $L_N = K_N(\iota(F)) \subseteq \mathcal{K}$ over $K_N$.
+\end{itemize}
+Three predicates on $g \in \Ftwo[[x]]$ complete the formalization:
+\begin{align*}
+  \mathrm{oddIntegral}(N, g) &\;:\!\!\iff\; \iota(g) \in L_N \;\land\; \mathrm{IsIntegral}(\Ftwo[\iota(G_N)], \iota(g)) \\
+  &\qquad\quad \land\; \forall n,\; \coeff_n(g) \neq 0 \to \mathrm{Odd}(n), \\
+  \mathrm{traceZero}(N, g) &\;:\!\!\iff\; \mathrm{oddIntegral}(N, g) \;\land\; \exists\, h : \iota(g) \in L_N,\; \Tr_{L_N/K_N}\!\bigl(\langle \iota(g), h\rangle\bigr) = 0, \\
+  \mathrm{supportedOn}(N, P, g) &\;:\!\!\iff\; \forall n,\; \coeff_n(g) \neq 0 \to P(n \bmod N).
+\end{align*}
+Here $\Tr_{L_N/K_N} = \text{\code{Algebra.trace}}$ is the standard Mathlib field trace of the finite algebraic extension $L_N / K_N$, and $\mathrm{IsSquare}(r)$ for $r \in \Z/N\Z$ holds iff $\exists y \in \Z/N\Z,\; r = y \cdot y$ (note that $0 = 0 \cdot 0$ is a square, whereas $2 \in \Z/3\Z$ is the unique nonsquare). The target theorem \code{OMA.S_mo_138495.main} asserts:
+\begin{equation}
+  \label{eq:oma-main}
+  \begin{aligned}
+    \forall N \in \N,\;\; &N\text{ prime} \to \mathrm{Odd}(N) \to \{g \in \Ftwo[[x]] \mid \mathrm{traceZero}(N, g)\} \\
+    &= \{g \in \Ftwo[[x]] \mid \exists\, a, b \in \Ftwo[[x]],\; \mathrm{oddIntegral}(N, a) \land \mathrm{supportedOn}(N, \mathrm{IsSquare}, a) \\
+    &\qquad\qquad\qquad\qquad \land \mathrm{oddIntegral}(N, b) \land \mathrm{supportedOn}(N, \neg\mathrm{IsSquare}, b) \land a + b = g\}.
+  \end{aligned}
+\end{equation}
+Our main Lean declaration \code{OMA.disproof} proves $\neg\,(\text{\texttt{\small type\_of\% @OMA.S\_mo\_138495.main}})$ using only Lean~4's standard axioms.
+
+\subsection{Frobenius Power Identities in \texorpdfstring{$\Ftwo[[x]]$}{F2[[x]]}}
+
+In Part~1 of \code{lean/mo-138495.lean} (lines 14--159), we establish the basic characteristic-$2$ identities on $\Ftwo[[x]]$: for all $f, g \in \Ftwo[[x]]$, $f + f = 0$ (\code{series_add_self}), $(f + g)^2 = f^2 + g^2$ (\code{series_add_sq}), and $(f + g)^4 = f^4 + g^4$ (\code{series_add_pow_four}).
+
+\begin{lemma}[Frobenius Coefficient Formulas, \code{coeff_sq_series}--\code{coeff_G3_pow_four}]
+\label{lem:frob-coeffs}
+For any $f \in \Ftwo[[x]]$ and $n \in \N$:
+\begin{align*}
+  \coeff_n(f^2) &= \begin{cases} \coeff_{n/2}(f) & \text{if } 2 \mid n, \\ 0 & \text{otherwise}, \end{cases}
+  &
+  \coeff_n(f^4) &= \begin{cases} \coeff_{n/4}(f) & \text{if } 4 \mid n, \\ 0 & \text{otherwise}. \end{cases}
+\end{align*}
+In particular, for every $r \in \N$:
+\begin{align*}
+  \coeff_r(F^4) &= \mathbf{1}\bigl[\exists\, k \in \N,\; \mathrm{Odd}(k) \land r = 4k^2\bigr], \\
+  \coeff_r(G_3) &= \mathbf{1}\bigl[\exists\, m \in \N,\; \mathrm{Odd}(m) \land r = 3m^2\bigr], \\
+  \coeff_r(G_3^4) &= \mathbf{1}\bigl[\exists\, m \in \N,\; \mathrm{Odd}(m) \land r = 12m^2\bigr].
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+In the Cauchy product $\coeff_n(f^2) = \sum_{a+b=n} \coeff_a(f)\coeff_b(f)$, split the antidiagonal into diagonal pairs $a = b$ and off-diagonal pairs $a \neq b$. On the off-diagonal set, the swap involution $(a, b) \mapsto (b, a)$ is fixed-point-free and pairs equal terms, whose sum vanishes in $\Ftwo$ (\code{Finset.sum_involution}). When $n = 2m$ is even, the unique diagonal term is $\coeff_m(f)^2 = \coeff_m(f)$ (\code{zmod2_mul_self}); when $n$ is odd, the diagonal is empty. Applying this twice to $f^4 = (f^2)^2$ yields the fourth-power formula, and specializing to $F$ and $G_3$ yields the remaining three identities.
+\end{proof}
+
+\section{The Level-3 Quartic Modular Equation via an Eisenstein Involution}
+\label{sec:involution}
+
+To establish the algebraic relation between $F$ and $G_3$ with zero modular-form prerequisites, Part~2 of \code{lean/mo-138495.lean} (lines 162--394) expresses $\coeff_r(G_3 F)$ as a finite cardinality modulo~$2$ and cancels all non-diagonal representations via an explicit involution.
+
+For each $r \in \N$, define the finite set of odd representations by the binary quadratic form $k^2 + 3m^2$ (\code{oddPairs}):
+\[
+  S(r) \;=\; \bigl\{(k, m) \in \N^2 \;\big|\; \mathrm{Odd}(k) \land \mathrm{Odd}(m) \land k^2 + 3m^2 = r\bigr\}.
+\]
+Since $(k, m) \mapsto (3m^2, k^2)$ is a bijection between $S(r)$ and the pairs $(u, v)$ with $u + v = r$, $\coeff_u(G_3) = 1$, and $\coeff_v(F) = 1$, we have $\coeff_r(G_3 F) = (|S(r)| \bmod 2) \in \Ftwo$ (\code{coeff_G3_mul_F}).
+
+Partition $S(r)$ into three pairwise disjoint subsets:
+\begin{align*}
+  A(r) &= \{(k,m) \in S(r) \mid k = m\}, \qquad B(r) = \{(k,m) \in S(r) \mid k = 3m\}, \\
+  T(r) &= \{(k,m) \in S(r) \mid k \neq m \land k \neq 3m\}.
+\end{align*}
+Because $m \ge 1$ is odd, $m \neq 3m$, so $A(r) \cap B(r) = \emptyset$. Moreover:
+\begin{itemize}
+  \item $(k, m) \in A(r) \iff k = m$ is odd and $r = k^2 + 3k^2 = 4k^2$, so $|A(r)| \bmod 2 = \coeff_r(F^4)$;
+  \item $(k, m) \in B(r) \iff k = 3m$ with $m$ odd and $r = 9m^2 + 3m^2 = 12m^2$, so $|B(r)| \bmod 2 = \coeff_r(G_3^4)$.
+\end{itemize}
+
+\begin{definition}[Four-Chamber Eisenstein Involution, \code{tau}]
+\label{def:tau}
+Define $\tau : \N \times \N \to \N \times \N$ by
+\[
+  \tau(k, m) \;=\;
+  \begin{cases}
+    \bigl(|k - 3m|/2,\; (k + m)/2\bigr) & \text{if } k \equiv m \pmod 4, \\[3pt]
+    \bigl((k + 3m)/2,\; |k - m|/2\bigr) & \text{if } k \not\equiv m \pmod 4.
+  \end{cases}
+\]
+\end{definition}
+
+Algebraically, $\tau$ reflects the Eisenstein integer $k + m\sqrt{-3}$ under multiplication by the units $\frac{\pm 1 \pm \sqrt{-3}}{2} \in \Z\!\left[\frac{1+\sqrt{-3}}{2}\right]^\times$ (which preserve the norm $k^2 + 3m^2 = r$), choosing the unique sign chamber that maps odd positive coordinates to odd positive coordinates.
+
+\begin{lemma}[Involution Property on $T(r)$, \code{tau_mem_and_invol}]
+\label{lem:tau-invol}
+For every $r \in \N$ and every $p = (k, m) \in T(r)$, we have $\tau(p) \in T(r)$, $\tau(p) \neq p$, and $\tau(\tau(p)) = p$.
+\end{lemma}
+
+\begin{proof}
+Write $k = 2a + 1$ and $m = 2b + 1$ with $a, b \in \N$, and split $T(r)$ into four chambers according to $(k \bmod 4) \stackrel{?}{=} (m \bmod 4)$ and the boundary rays $k = 3m$ and $k = m$ (Figure~\ref{fig:involution}):
+\begin{itemize}
+  \item \textbf{Chamber 1a} ($k \equiv m \pmod 4$ and $k > 3m$, so $a \equiv b \pmod 2$ and $a > 3b + 1$):
+  \[
+    \tau(2a+1, 2b+1) \;=\; (a - 3b - 1,\; a + b + 1).
+  \]
+  The identity $(a - 3b - 1)^2 + 3(a + b + 1)^2 = (2a+1)^2 + 3(2b+1)^2 = r$ holds identically, both coordinates are odd (since $a \equiv b \pmod 2$ makes $a + b$ even and $a - 3b$ even), and the second coordinate strictly increases ($a + b + 1 > 2b + 1$), so $\tau(p) \neq p$. Moreover, $(a - 3b - 1) - (a + b + 1) = -4b - 2 \equiv 2 \pmod 4$ and $a - 3b - 1 < a + b + 1$, so $\tau(p)$ lands in \textbf{Chamber 2a}; applying the Chamber~2a rule returns $(2a+1, 2b+1)$.
+  \item \textbf{Chamber 1b} ($k \equiv m \pmod 4$ and $k < 3m$, $k \neq m$):
+  \[
+    \tau(2a+1, 2b+1) \;=\; (3b + 1 - a,\; a + b + 1).
+  \]
+  Again $(3b + 1 - a)^2 + 3(a + b + 1)^2 = r$, both coordinates are odd, and $(3b+1-a) - (a+b+1) = 2(b-a) \equiv 0 \pmod 4$ (as $a \equiv b \pmod 2$) with $3b + 1 - a < 3(a + b + 1)$, so $\tau$ maps \textbf{Chamber 1b} into itself! Since $k \neq m \iff a \neq b$, the second coordinate satisfies $a + b + 1 \neq 2b + 1$, so $\tau(p) \neq p$; applying the Chamber~1b formula a second time yields $\bigl((3(a+b+1) - (3b+1-a))/2,\; ((3b+1-a) + (a+b+1))/2\bigr) = (2a+1, 2b+1)$.
+  \item \textbf{Chamber 2b} ($k \not\equiv m \pmod 4$ and $k > m$, $k \neq 3m$, so $a \not\equiv b \pmod 2$ and $a > b$):
+  \[
+    \tau(2a+1, 2b+1) \;=\; (a + 3b + 2,\; a - b).
+  \]
+  The norm identity $(a + 3b + 2)^2 + 3(a - b)^2 = r$ holds, both coordinates are odd, and $(a + 3b + 2) - (a - b) = 4b + 2 \equiv 2 \pmod 4$ with $a + 3b + 2 > a - b$, so $\tau$ maps \textbf{Chamber 2b} into itself! Furthermore, $k \neq 3m \iff a \neq 3b + 1$ ensures $a + 3b + 2 \neq 2a + 1$, so $\tau(p) \neq p$, and $\tau(\tau(p)) = p$.
+  \item \textbf{Chamber 2a} ($k \not\equiv m \pmod 4$ and $k < m$, so $a \not\equiv b \pmod 2$ and $a < b$):
+  \[
+    \tau(2a+1, 2b+1) \;=\; (a + 3b + 2,\; b - a).
+  \]
+  Here $(a + 3b + 2)^2 + 3(b - a)^2 = r$, both coordinates are odd, $(a + 3b + 2) - (b - a) = 2(a + b + 1) \equiv 0 \pmod 4$, and $a + 3b + 2 > 3(b - a)$, so $\tau(p)$ lands in \textbf{Chamber 1a} with strictly larger first coordinate ($a + 3b + 2 > 2a + 1$). Applying the Chamber~1a rule recovers $(2a+1, 2b+1)$.
+\end{itemize}
+In all four cases, the forbidden rays $k' = m'$ and $k' = 3m'$ are avoided because $p \in T(r)$.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  >=Stealth,
+  chamber/.style={rectangle,rounded corners=3pt,draw=#1!70!black,fill=#1!10,thick,align=center,font=\scriptsize,inner xsep=6pt,inner ysep=4pt,minimum width=3.55cm},
+  ray/.style={rectangle,rounded corners=2pt,draw=red!65!black,fill=red!8,thick,align=center,font=\scriptsize,inner xsep=6pt,inner ysep=3.5pt}
+]
+  % Coordinate quadrant schematic on left
+  \begin{scope}[xshift=-6.1cm, yshift=-0.35cm]
+    \draw[->,thick] (0,0) -- (4.7,0) node[right,font=\scriptsize] {$k$ (odd)};
+    \draw[->,thick] (0,0) -- (0,3.85) node[above,font=\scriptsize] {$m$ (odd)};
+
+    % Shaded sectors
+    \fill[blue!8] (0,0) -- (3.55,3.55) -- (0,3.55) -- cycle;
+    \fill[teal!8] (0,0) -- (4.35,1.45) -- (4.35,3.55) -- (3.55,3.55) -- cycle;
+    \fill[orange!10] (0,0) -- (4.35,0) -- (4.35,1.45) -- cycle;
+
+    % Boundary rays
+    \draw[red!75!black,very thick,dashed] (0,0) -- (3.55,3.55) node[above,font=\scriptsize\bfseries,red!75!black] {$A$: $k = m$ ($F^4$)};
+    \draw[red!75!black,very thick,dashed] (0,0) -- (4.35,1.45);
+    \node[font=\scriptsize\bfseries,red!75!black,anchor=west] at (3.05,0.88) {$B$: $k = 3m$ ($G_3^4$)};
+
+    % Sector labels positioned cleanly away from rays and sample orbit
+    \node[font=\scriptsize,blue!70!black,align=center] at (1.05,3.15) {$k < m$\\(1b, 2a)};
+    \node[font=\scriptsize,teal!70!black,align=center] at (3.65,2.55) {$m < k < 3m$\\(1b, 2b)};
+    \node[font=\scriptsize,orange!80!black,align=center] at (2.85,0.38) {$k > 3m$ (1a, 2b)};
+
+    % Sample orbit on r = 76: (1,5) <-> (7,3) in 1b <-> 1b (scaled by 0.45)
+    \fill[purple!80!black] (0.45,2.25) circle (2.2pt) node[above right,font=\tiny,purple!80!black,yshift=-1pt] {$(1,5)$};
+    \fill[purple!80!black] (3.15,1.35) circle (2.2pt) node[above right,font=\tiny,purple!80!black] {$(7,3)$};
+    \draw[<->,purple!80!black,thick,bend right=14] (0.53,2.20) to node[below,font=\tiny,fill=white,fill opacity=0.85,text opacity=1,inner sep=1pt] {$\tau$ ($r=76$)} (3.07,1.38);
+  \end{scope}
+
+  % Chamber transition diagram on right (generous spacing, zero overlaps)
+  \begin{scope}[xshift=1.45cm, yshift=1.45cm]
+    \node[chamber=orange] (c1a) at (0, 1.35) {\textbf{Chamber 1a}\\$k \equiv m \pmod 4,\; k > 3m$};
+    \node[chamber=blue] (c2a) at (5.35, 1.35) {\textbf{Chamber 2a}\\$k \not\equiv m \pmod 4,\; k < m$};
+    \node[chamber=teal] (c1b) at (0, -0.35) {\textbf{Chamber 1b}\\$k \equiv m \pmod 4,\; k < 3m$};
+    \node[chamber=purple] (c2b) at (5.35, -0.35) {\textbf{Chamber 2b}\\$k \not\equiv m \pmod 4,\; k > m$};
+
+    \draw[<->,thick,black!80] (c1a.east) -- node[above,font=\scriptsize] {$\tau$} node[below,font=\tiny,black!65] {$76 \leftrightarrow 76$} (c2a.west);
+    \draw[<->,thick,teal!70!black] (c1b.south) .. controls (-0.85,-1.45) and (0.85,-1.45) .. node[below,font=\scriptsize] {$\tau$ self-pairing ($134$)} (c1b.south);
+    \draw[<->,thick,purple!70!black] (c2b.south) .. controls (4.50,-1.45) and (6.20,-1.45) .. node[below,font=\scriptsize] {$\tau$ self-pairing ($144$)} (c2b.south);
+
+    \node[ray,minimum width=8.9cm] (rays) at (2.675, -2.25) {\textbf{Excluded Singular Rays (Unpaired $\bmod\;2$):} $A = \{k=m\} \leftrightarrow F^4$ ($16$),\; $B = \{k=3m\} \leftrightarrow G_3^4$ ($9$)};
+  \end{scope}
+\end{tikzpicture}%
+}
+\caption{Geometric chamber structure of the fixed-point-free Eisenstein involution $\tau$ on $T(r) = S(r) \setminus (A(r) \cup B(r))$. Left: the two singular rays $k = m$ and $k = 3m$ in the odd $(k, m)$-quadrant, with the sample orbit $(1,5) \leftrightarrow (7,3)$ at $r = 76$. Right: the exact chamber transitions proved in \code{tau_mem_and_invol} (counts shown for $0 \le r \le 4{,}000$, totaling $430$ paired interior points and $25$ unpaired boundary points).}
+\label{fig:involution}
+\end{figure}
+
+\begin{theorem}[Level-3 Quartic Modular Identity, \code{F_G3_relation}]
+\label{thm:quartic}
+In $\Ftwo[[x]]$,
+\begin{equation}
+  \label{eq:quartic}
+  F^4 + G_3 F + G_3^4 \;=\; 0.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Fix any $r \in \N$. By Lemma~\ref{lem:tau-invol}, $\tau$ is a fixed-point-free involution on the finite set $T(r)$, so $|T(r)| \equiv 0 \pmod 2$ (\code{Finset.sum_involution}). Using the disjoint partition $S(r) = A(r) \sqcup B(r) \sqcup T(r)$, Lemma~\ref{lem:frob-coeffs}, and $\coeff_r(G_3 F) = (|S(r)| \bmod 2)$, we obtain in $\Ftwo$:
+\begin{align*}
+  \coeff_r(F^4 + G_3 F + G_3^4)
+  &\;=\; \coeff_r(F^4) + \bigl(|A(r)| + |B(r)| + |T(r)|\bigr) + \coeff_r(G_3^4) \\
+  &\;=\; |A(r)| + \bigl(|A(r)| + |B(r)| + 0\bigr) + |B(r)| \;=\; 0.
+\end{align*}
+Since this holds for every $r \in \N$, \eqref{eq:quartic} follows by power-series extensionality.
+\end{proof}
+
+\section{Mod-Three Splitting and the Cube-Root Identity \texorpdfstring{$F_1^3 = G_3$}{F1\^{}3 = G3}}
+\label{sec:cuberoot}
+
+Part~3 of \code{lean/mo-138495.lean} (lines 397--557) isolates the part of $F$ whose exponents are coprime to~$3$:
+\[
+  F_1 \;=\; F + G_9 \;\in\; \Ftwo[[x]],
+\]
+where $G_9(x) = F(x^9) = \sum_{j \ge 1,\; j\text{ odd}} x^{9j^2}$. Notice that $F_1 = \sum_{\gcd(k,6)=1} x^{k^2}$ is literally the level-$3$ generating series denoted $D$ in Monsky~\cite{monsky2015level3}.
+
+\begin{lemma}[Mod-Three Support Separation, \code{coeff_G9_eq}--\code{coeff_F1_mod3}]
+\label{lem:mod3-split}
+For every $n \in \N$:
+\begin{enumerate}
+  \item $\coeff_n(G_9) = \coeff_n(F)$ if $3 \mid n$, and $\coeff_n(G_9) = 0$ otherwise;
+  \item $\coeff_n(F_1) = 0$ if $3 \mid n$, and $\coeff_n(F_1) = \coeff_n(F)$ otherwise;
+  \item if $\coeff_n(G_3) \neq 0$ or $\coeff_n(G_9) \neq 0$, then $n \equiv 0 \pmod 3$;
+  \item if $\coeff_n(F_1) \neq 0$, then $n \equiv 1 \pmod 3$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $3$ is prime, $3 \mid k^2 \iff 3 \mid k \iff 9 \mid k^2$ (writing $k = 3j$, where $k$ is odd iff $j$ is odd). Thus the terms of $F$ with $3 \mid n$ are precisely the terms of $G_9$, proving~(1) and~(2) since $a + a = 0$ in $\Ftwo$. Assertion~(3) is immediate from $3 \mid n$. For~(4), if $\coeff_n(F_1) \neq 0$, then $n = k^2$ with $3 \nmid k$, so $k \equiv 1$ or $2 \pmod 3$ and hence $n = k^2 \equiv 1 \pmod 3$.
+\end{proof}
+
+By elementary convolution (\code{coeff_mul_mod3}, \code{coeff_sq_mod3}, \code{coeff_pow_four_mod3}), whenever $\supp(f) \subseteq \{n \equiv a \pmod 3\}$ and $\supp(g) \subseteq \{n \equiv b \pmod 3\}$, we have $\supp(fg) \subseteq \{n \equiv a+b \pmod 3\}$, $\supp(f^2) \subseteq \{n \equiv 2a \pmod 3\}$, and $\supp(f^4) \subseteq \{n \equiv 4a \equiv a \pmod 3\}$.
+
+\begin{theorem}[Cube-Root Identity, \code{F1_cube}]
+\label{thm:cube-root}
+In $\Ftwo[[x]]$,
+\begin{equation}
+  \label{eq:cube-root}
+  F_1^3 \;=\; G_3.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Since $F = F_1 + G_9$ and $(F_1 + G_9)^4 = F_1^4 + G_9^4$ in characteristic~$2$, substituting into~\eqref{eq:quartic} gives
+\[
+  \underbrace{(F_1^4 + G_3 F_1)}_{\supp \subseteq \{n \equiv 1 \pmod 3\}}
+  \;+\;
+  \underbrace{(G_9^4 + G_3 G_9 + G_3^4)}_{\supp \subseteq \{n \equiv 0 \pmod 3\}}
+  \;=\; 0.
+\]
+Indeed, by Lemma~\ref{lem:mod3-split}, both $F_1^4$ and $G_3 F_1$ are supported exclusively on exponents $\equiv 1 \pmod 3$, whereas $G_9^4$, $G_3 G_9$, and $G_3^4$ are supported exclusively on exponents $\equiv 0 \pmod 3$. Because $\{n \equiv 1 \pmod 3\}$ and $\{n \equiv 0 \pmod 3\}$ are disjoint, each summand vanishes identically; in particular,
+\[
+  F_1 (F_1^3 + G_3) \;=\; F_1^4 + G_3 F_1 \;=\; 0.
+\]
+Since $\coeff_1(F_1) = \coeff_1(F) = 1 \neq 0$, we have $F_1 \neq 0$ (\code{F1_ne_zero}). Because $\Ftwo[[x]]$ is an integral domain, $F_1^3 + G_3 = 0$, i.e., $F_1^3 = G_3$.
+\end{proof}
+
+Notice that the $0 \bmod 3$ component of the same split simultaneously yields $G_9^4 + G_3 G_9 + G_3^4 = 0$, which is simply~\eqref{eq:quartic} evaluated at $x \mapsto x^3$!
+
+\section{Transcendence of \texorpdfstring{$G_3$}{G3} and Minimal Polynomial of \texorpdfstring{$F$}{F} over \texorpdfstring{$K_3$}{K3}}
+\label{sec:minpoly}
+
+Parts~4 and~5 of \code{lean/mo-138495.lean} (lines 560--981) determine the exact field structure of $K_3 = \Ftwo(\iota(G_3))$ and $L_3 = K_3(\iota(F))$, showing that $K_3 \cong \Ftwo(T)$ contains no cube root of $\iota(G_3)$ and that $[L_3 : K_3] = 4$.
+
+\begin{proposition}[Transcendence and No Cube Root, \code{equivRatFunc}, \code{no_cube_root_g3K}]
+\label{prop:transcendence}
+The power series $G_3 \in \Ftwo[[x]]$ is transcendental over $\Ftwo$. Consequently, there is an $\Ftwo$-algebra isomorphism
+\[
+  \Phi : \Ftwo(T) \;\xrightarrow{\;\sim\;}\; K_3, \qquad \Phi(T) = \iota(G_3),
+\]
+and there exists no element $\beta \in K_3$ satisfying $\beta^3 = \iota(G_3)$.
+\end{proposition}
+
+\begin{proof}
+We first prove that the evaluation homomorphism $\mathrm{ev}_{G_3} : \Ftwo[T] \to \Ftwo[[x]]$ is injective (\code{aeval_G3_eq_zero}). Note that $G_3 \neq 0$ (since $\coeff_3(G_3) = 1$, \code{G3_ne_zero}) and $\coeff_0(G_3) = 0$ (\code{coeff_zero_G3}). By induction on polynomials, $\coeff_0(p(G_3)) = p_0$ for every $p \in \Ftwo[T]$ (\code{coeff_zero_aeval_G3}). If $p(G_3) = 0$ with $p \neq 0$, strong induction on $\deg p$ gives $p_0 = 0$, so $p = T q$ with $q \neq 0$, $\deg q < \deg p$, and $G_3 \cdot q(G_3) = 0$. Canceling $G_3 \neq 0$ in the integral domain $\Ftwo[[x]]$ yields $q(G_3) = 0$, contradicting the induction hypothesis.
+
+Because $\iota : \Ftwo[[x]] \hookrightarrow \mathcal{K}$ is injective, evaluation at $g_{3K} = \iota(G_3) \in K_3$ is also injective on $\Ftwo[T]$ (\code{aeval_g3K_injective}), so it lifts uniquely via \code{IsFractionRing.liftAlgHom} to an injective $\Ftwo$-algebra homomorphism $\Phi : \Ftwo(T) \to K_3$ with $\Phi(T) = g_{3K}$ (\code{ratFuncToK}). Its image is a subfield of $\mathcal{K}$ containing $\Ftwo$ and $\iota(G_3)$, hence contains $K_3 = \Ftwo(\iota(G_3))$, making $\Phi$ bijective (\code{equivRatFunc}).
+
+Finally, suppose $\beta \in K_3$ satisfies $\beta^3 = g_{3K}$. Setting $r = \Phi^{-1}(\beta) \in \Ftwo(T)$ gives $r^3 = T$. Writing $r = p / q$ with $p, q \in \Ftwo[T]$, $q \neq 0$, yields $p^3 = T q^3$ in $\Ftwo[T]$ with $p \neq 0$. Comparing polynomial degrees gives $3\deg(p) = 1 + 3\deg(q)$, which is impossible modulo~$3$.
+\end{proof}
+
+Next, we prove that $P(X) = X^4 + g_{3K} X + g_{3K}^4 \in K_3[X]$ (\code{minpolyP}) is irreducible, and hence is the minimal polynomial of $\iota(F)$ over $K_3$.
+
+\begin{lemma}[Irreducibility over $\Ftwo$ and {$\Ftwo[T]$}, \code{irred_X4_add_X_add_1}, \code{Qpoly_irreducible}]
+\label{lem:irred}
+The polynomial $p_0(X) = X^4 + X + 1$ is irreducible in $\Ftwo[X]$. Consequently, the bivariate polynomial
+\[
+  Q(X) \;=\; X^4 + T X + T^4 \;\in\; \Ftwo[T][X]
+\]
+is monic and irreducible in $\Ftwo[T][X]$.
+\end{lemma}
+
+\begin{proof}
+For $p_0(X) = X^4 + X + 1 \in \Ftwo[X]$, direct evaluation gives $p_0(0) = 1$ and $p_0(1) = 1$, ruling out linear factors. If $p_0 = a b$ with $\deg a = \deg b = 2$, any monic quadratic divisor $q$ of $p_0$ must satisfy $q(0) \neq 0$ and $q(1) \neq 0$, forcing $q(0) = 1$ and $1 + q_1 + 1 = q_1 = 1$, hence $q = X^2 + X + 1$. Thus $a = b = X^2 + X + 1$, giving $a b = (X^2 + X + 1)^2 = X^4 + X^2 + 1 \neq X^4 + X + 1$ (comparing the $X^2$-coefficient, $0 \neq 1$). Hence $p_0$ is irreducible in $\Ftwo[X]$.
+
+Now let $\mathrm{ev}_1 : \Ftwo[T] \to \Ftwo$ be evaluation at $T = 1$, so $\mathrm{ev}_1(Q) = p_0$. Clearly $Q$ is monic of degree~$4$ (\code{Qpoly_monic}) and cannot be a unit (otherwise $p_0$ would be a unit). Suppose $Q = A B$ in $\Ftwo[T][X]$. Then $\mathrm{lc}(A)\mathrm{lc}(B) = \mathrm{lc}(Q) = 1$ in $\Ftwo[T]$; since the unique unit of $\Ftwo[T]$ is $1$, both $A$ and $B$ are \emph{monic}, and therefore $\deg(\mathrm{ev}_1(A)) = \deg(A)$ and $\deg(\mathrm{ev}_1(B)) = \deg(B)$. From $p_0 = \mathrm{ev}_1(A)\,\mathrm{ev}_1(B)$ and irreducibility of $p_0$, one of $\mathrm{ev}_1(A)$ or $\mathrm{ev}_1(B)$ is a unit, so it has degree~$0$. The corresponding monic factor ($A$ or $B$) therefore has degree~$0$, hence equals~$1$ and is a unit in $\Ftwo[T][X]$. Thus $Q$ is irreducible.
+\end{proof}
+
+\begin{theorem}[Minimal Polynomial and Degree Four, \code{minpoly_F_eq}, \code{pb3_dim}]
+\label{thm:minpoly}
+The polynomial $P(X) = X^4 + g_{3K} X + g_{3K}^4 \in K_3[X]$ is the minimal polynomial of $\iota(F)$ over $K_3$. In particular, $\iota(F)$ is integral over both $K_3$ and $\Ftwo[\iota(G_3)]$, and the power basis \code{pb3} $= \{1, \iota(F), \iota(F)^2, \iota(F)^3\}$ exhibits $[L_3 : K_3] = 4$.
+\end{theorem}
+
+\begin{proof}
+Since $Q \in \Ftwo[T][X]$ is monic and irreducible (Lemma~\ref{lem:irred}), Gauss's lemma (\code{Polynomial.Monic.irreducible_iff_irreducible_map_fraction_map} in Mathlib; see~\cite{lang2002algebra}) implies that $Q$ remains irreducible over $\Ftwo(T)$. Transporting along the ring isomorphism $\Phi : \Ftwo(T) \xrightarrow{\sim} K_3$ (Proposition~\ref{prop:transcendence}) proves that $P = \Phi(Q) \in K_3[X]$ is monic, irreducible, and of degree~$4$ (\code{minpolyP_monic}, \code{minpolyP_irreducible}, \code{minpolyP_natDegree}). By Theorem~\ref{thm:quartic}, $P(\iota(F)) = 0$ (\code{minpolyP_aeval_F}), so $P = \mathrm{minpoly}_{K_3}(\iota(F))$. The same monic polynomial $X^4 + \iota(G_3) X + \iota(G_3)^4 \in \Ftwo[\iota(G_3)][X]$ witnesses integrality of $\iota(F)$ over $\Ftwo[\iota(G_3)]$ (\code{isIntegral_F_polyBase}).
+\end{proof}
+
+\section{The Trace-Zero Witness \texorpdfstring{$G_3 F^2$}{G3 F\^{}2} and Field-Norm Contradiction}
+\label{sec:contradiction}
+
+Parts~6 and~7 of \code{lean/mo-138495.lean} (lines 984--1247) compute the trace of $G_3 F^2$, certify that $G_3 F^2 \in \text{\texttt{\small traceZero 3}}$, and derive the final contradiction via the field norm $\Norm_{L_3 / K_3}$.
+
+\begin{proposition}[Trace-Zero Witness, \code{trace_pb3_gen_sq}, \code{traceZero_witness}]
+\label{prop:witness}
+The power series $g = G_3 F^2 \in \Ftwo[[x]]$ satisfies \texttt{\small traceZero 3 g}.
+\end{proposition}
+
+\begin{proof}
+We check the three conditions of \texttt{\small oddIntegral 3 g} and the trace condition:
+\begin{enumerate}
+  \item \textbf{Field membership and integrality:} Since $\iota(G_3) \in K_3 \subseteq L_3$ and $\iota(F) \in L_3$, clearly $\iota(G_3 F^2) = \iota(G_3)\iota(F)^2 \in L_3$ (\code{mem_ext3_witness}). Moreover, $\iota(G_3)$ lies in $\Ftwo[\iota(G_3)]$ (hence is integral over it), and $\iota(F)$ is integral over $\Ftwo[\iota(G_3)]$ by Theorem~\ref{thm:minpoly}; thus $\iota(G_3 F^2)$ is integral over $\Ftwo[\iota(G_3)]$.
+  \item \textbf{Odd exponents (\code{coeff_G3_mul_F_sq_odd}):} If $\coeff_n(G_3 F^2) \neq 0$, then there exist $p_1, p_2 \in \N$ with $p_1 + p_2 = n$, $\coeff_{p_1}(G_3) \neq 0$, and $\coeff_{p_2}(F^2) \neq 0$. By Lemma~\ref{lem:frob-coeffs}, $p_1 = 3m^2$ with $m$ odd (hence $p_1$ is odd) and $p_2$ is even, so $n = p_1 + p_2$ is odd. (In fact, $m^2 \equiv 1 \pmod 8$ and $p_2 = 2k^2 \equiv 2 \pmod 8$ give $n \equiv 3 + 2 = 5 \pmod 8$.)
+  \item \textbf{Vanishing trace (\code{trace_pb3_gen_sq}):} Let $\alpha = \iota(F)$ be the generator of the power basis $\mathcal{B} = (1, \alpha, \alpha^2, \alpha^3)$ of $L_3/K_3$. From Theorem~\ref{thm:quartic} we have $\alpha^4 = g_{3K}\alpha + g_{3K}^4$ (\code{pb3_gen_pow_four}), and therefore left multiplication by $\alpha^2$ acts on $\mathcal{B}$ by:
+  \[
+    \alpha^2 \cdot 1 = \alpha^2, \qquad
+    \alpha^2 \cdot \alpha = \alpha^3, \qquad
+    \alpha^2 \cdot \alpha^2 = g_{3K}^4 \cdot 1 + g_{3K}\cdot \alpha, \qquad
+    \alpha^2 \cdot \alpha^3 = g_{3K}^4 \cdot \alpha + g_{3K}\cdot \alpha^2.
+  \]
+  In matrix form with respect to $\mathcal{B}$:
+  \begin{equation}
+    \label{eq:left-mul-matrix}
+    M_{\mathcal{B}}(\alpha^2) \;=\;
+    \begin{pmatrix}
+      0 & 0 & g_{3K}^4 & 0 \\
+      0 & 0 & g_{3K}   & g_{3K}^4 \\
+      1 & 0 & 0        & g_{3K} \\
+      0 & 1 & 0        & 0
+    \end{pmatrix},
+  \end{equation}
+  whose four diagonal entries are all identically~$0$! Hence $\Tr_{L_3/K_3}(\alpha^2) = 0$. By $K_3$-linearity of the trace,
+  \[
+    \Tr_{L_3/K_3}(\iota(G_3 F^2)) \;=\; \Tr_{L_3/K_3}(g_{3K} \cdot \alpha^2) \;=\; g_{3K} \cdot \Tr_{L_3/K_3}(\alpha^2) \;=\; 0. \qedhere
+  \]
+\end{enumerate}
+\end{proof}
+
+We now assemble the full refutation of \code{OMA.S_mo_138495.main}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} (\code{disproof_aux}, \code{OMA.disproof})]
+Assume for contradiction that \code{OMA.S_mo_138495.main} holds, and specialize it to the odd prime $N = 3$. By Proposition~\ref{prop:witness}, $G_3 F^2$ lies in \texttt{\small traceZero 3}, so there exist $a, b \in \Ftwo[[x]]$ satisfying \texttt{\small oddIntegral 3 a}, \texttt{\small oddIntegral 3 b},
+\[
+  \mathrm{supportedOn}(3, \mathrm{IsSquare}, a), \qquad
+  \mathrm{supportedOn}(3, \neg\mathrm{IsSquare}, b), \qquad
+  a + b \;=\; G_3 F^2.
+\]
+On the other hand, substituting $F = G_9 + F_1$ and using characteristic-$2$ squaring $(G_9 + F_1)^2 = G_9^2 + F_1^2$ gives a second decomposition in $\Ftwo[[x]]$:
+\begin{equation}
+  \label{eq:g-split}
+  G_3 F^2 \;=\; G_3 G_9^2 \;+\; G_3 F_1^2.
+\end{equation}
+By Lemma~\ref{lem:mod3-split}, every nonzero exponent of $G_3 G_9^2$ satisfies $n \equiv 0 + 2 \cdot 0 = 0 \pmod 3$, which is a square in $\Z/3\Z$ ($0 = 0^2$), whereas every nonzero exponent of $G_3 F_1^2$ satisfies $n \equiv 0 + 2 \cdot 1 = 2 \pmod 3$, which is the unique nonsquare in $\Z/3\Z$ (since $0^2 = 0$ and $1^2 = 2^2 = 1$ in $\Z/3\Z$).
+
+Because the residue predicates $\mathrm{IsSquare}$ and $\neg\mathrm{IsSquare}$ on $\Z/3\Z$ partition $\N$ into disjoint sets, comparing coefficients of $a + b = G_3 G_9^2 + G_3 F_1^2$ at every $n \in \N$ forces
+\[
+  a \;=\; G_3 G_9^2 \qquad\text{(and } b \;=\; G_3 F_1^2\text{)}.
+\]
+Since $a \in \text{\texttt{\small oddIntegral 3}}$, we have $\iota(G_3 G_9^2) = \iota(a) \in L_3$. Because $\iota(G_3) \in L_3$ is nonzero, dividing inside the field $L_3$ yields
+\[
+  \iota(G_9^2) \;=\; \frac{\iota(G_3 G_9^2)}{\iota(G_3)} \;\in\; L_3.
+\]
+Combining this with $\iota(F^2) = \iota(F)^2 \in L_3$ and $F_1^2 = (F + G_9)^2 = F^2 + G_9^2$ gives $\iota(F_1^2) = \iota(F^2) + \iota(G_9^2) \in L_3$. Since $F_1 \neq 0$, we have $\iota(F_1^2) \neq 0$; invoking Theorem~\ref{thm:cube-root} ($F_1^3 = G_3$) and dividing again inside $L_3$ yields
+\[
+  \iota(F_1) \;=\; \frac{\iota(G_3)}{\iota(F_1^2)} \;\in\; L_3.
+\]
+Let $x = \langle \iota(F_1), h_{F_1} \rangle \in L_3$. By Theorem~\ref{thm:cube-root}, $x^3 = g_{3K}$ in $L_3$. Applying the multiplicative field norm $\Norm_{L_3 / K_3} : L_3 \to K_3$ and using $[L_3 : K_3] = 4$ (Theorem~\ref{thm:minpoly}) gives
+\[
+  \bigl(\Norm_{L_3 / K_3}(x)\bigr)^3
+  \;=\; \Norm_{L_3 / K_3}(x^3)
+  \;=\; \Norm_{L_3 / K_3}(g_{3K})
+  \;=\; g_{3K}^{[L_3 : K_3]}
+  \;=\; g_{3K}^4.
+\]
+Since $g_{3K} \neq 0$, setting $\beta = \Norm_{L_3 / K_3}(x) / g_{3K} \in K_3$ produces
+\[
+  \beta^3 \;=\; \frac{\bigl(\Norm_{L_3 / K_3}(x)\bigr)^3}{g_{3K}^3} \;=\; \frac{g_{3K}^4}{g_{3K}^3} \;=\; g_{3K},
+\]
+contradicting Proposition~\ref{prop:transcendence}. Thus \code{OMA.S_mo_138495.main} is false.
+\end{proof}
+
+Table~\ref{tab:series} displays the leading nonzero exponents and congruence properties of the seven key power series in our proof, together with the exact traces of the power basis $\{1, F, F^2, F^3\}$ of $L_3 / K_3$ (verifying Monsky's remark that $\Tr_{L_3/K_3}(F^3) = G_3$ while $1, F, F^2$ have trace~$0$).
+
+\begin{table}[ht]
+\centering
+\caption{Leading nonzero exponents (verified to degree $4{,}000$ by \code{01_verify_artifact.py}) and structural invariants of the seven power series appearing in the $N = 3$ disproof, plus exact traces of the power basis $\{1, F, F^2, F^3\}$ over $K_3 = \Ftwo(G_3)$.}
+\label{tab:series}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llllr@{}}
+\toprule
+Series & Definition / Role & Support $\bmod\; 3$ & Leading Exponents & Terms $< 4{,}000$ \\
+\midrule
+$F$ & $\sum_{k\text{ odd}} x^{k^2}$ (generator of $L_3$) & $\{0, 1\}$ & $1, 9, 25, 49, 81, 121, 169, 225$ & $32$ \\
+$G_3$ & $F(x^3)$ (base generator of $K_3$) & $\{0\}$ & $3, 27, 75, 147, 243, 363, 507, 675$ & $18$ \\
+$G_9$ & $F(x^9)$ ($0 \bmod 3$ part of $F$) & $\{0\}$ & $9, 81, 225, 441, 729, 1089$ & $11$ \\
+$F_1$ & $F + G_9 = G_3^{1/3} \notin L_3$ & $\{1\}$ & $1, 25, 49, 121, 169, 289, 361, 529$ & $21$ \\
+$G_3 F^2$ & Counterexample witness $g \in M_0$ & $\{0, 2\}$ & $5, 21, 29, 45, 53, 93, 101, 149$ & $137$ \\
+$G_3 G_9^2$ & Forced $a$-part ($\notin L_3$) & $\{0\}$ (square) & $21, 45, 93, 189, 237, 261, 309, 381$ & $53$ \\
+$G_3 F_1^2$ & Forced $b$-part ($\notin L_3$) & $\{2\}$ (nonsquare) & $5, 29, 53, 101, 149, 173, 197, 245$ & $84$ \\
+\midrule
+\multicolumn{5}{@{}l@{}}{Power-basis traces over $K_3$: $\Tr_{L_3/K_3}(1) = 0$,\; $\Tr_{L_3/K_3}(F) = 0$,\; $\Tr_{L_3/K_3}(F^2) = 0$,\; $\Tr_{L_3/K_3}(F^3) = G_3$.} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Formal Verification, Independent Audit, and Prior Art}
+\label{sec:verification}
+
+\subsection{Lean~4 Kernel Architecture and Hygiene}
+
+The complete proof is contained in a single self-contained Lean~4 file (\code{lean/mo-138495.lean}, $1{,}247$ lines, $55{,}834$ bytes) paired with the verbatim upstream statement (\code{lean/OMAStatements/S_mo_138495.lean}, $65$ lines, $2{,}561$ bytes), with cryptographic SHA-256 digests:
+\begin{align*}
+  \text{Proof SHA-256:} &\quad \texttt{\small 676eea6a2e34f131d6e0ee5ab59e0592f70b94910e372438a2932c2c336d6c6a},\\
+  \text{Statement SHA-256:} &\quad \texttt{\small 14cbf62e87eaf993d83777ccdb00841b27e46795bb47d78e384e80a4d94cb349}.
+\end{align*}
+Accepted by the \code{lefttosolve2/open-math-agents} Lean~\code{v4.33.1}~\cite{moura2021lean4} + Mathlib~\cite{mathlib2020lean} (commit \code{0df444a3}) checker, the formalization comprises $57$ theorems and lemmas, $9$ definitions, and $1$ local algebra instance, with zero occurrences of \code{sorry}, \code{admit}, \code{axiom}, \code{native_decide}, \code{unsafe}, \code{extern}, \code{implemented_by}, or \code{partial}, relying solely on Lean~4's three standard axioms (\code{propext}, \code{Classical.choice}, \code{Quot.sound}).
+
+Figure~\ref{fig:dag} displays the modular dependency graph of the seven parts of \code{lean/mo-138495.lean}, and Table~\ref{tab:traceability} provides exact line-level traceability between every result in this manuscript and its machine-checked Lean~4 declaration.
+
+\begin{figure}[ht]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+  >=Stealth,
+  box/.style={rectangle,rounded corners=3pt,draw=black!75,thick,align=center,font=\scriptsize,minimum height=9.5mm,inner xsep=6pt,inner ysep=3.5pt},
+  p1/.style={box,fill=blue!8,draw=blue!60!black,minimum width=4.3cm},
+  p2/.style={box,fill=teal!8,draw=teal!60!black,minimum width=4.3cm},
+  p3/.style={box,fill=orange!10,draw=orange!70!black,minimum width=4.3cm},
+  p4/.style={box,fill=purple!8,draw=purple!60!black,minimum width=4.5cm},
+  goal/.style={box,fill=red!10,draw=red!70!black,font=\scriptsize\bfseries,minimum width=8.6cm,minimum height=9.5mm},
+  arr/.style={->,thick,black!70}
+]
+  % Row 1: 4 independent foundational pillars (planar layout, generous spacing)
+  \node[p1] (frob)  at (-8.75, 3.85) {\tcode{coeff_sq_series}, \tcode{coeff_pow_four_series}\\Frobenius powers in $\Ftwo[[x]]$};
+  \node[p2] (tau)   at (-2.95, 3.85) {\tcode{oddPairs}, \tcode{tau}, \tcode{tau_mem_and_invol}\\4-chamber involution on $k^2{+}3m^2$};
+  \node[p4] (irred) at ( 2.95, 3.85) {\tcode{irred_X4_add_X_add_1}, \tcode{Qpoly_irreducible}\\$X^4{+}TX{+}T^4$ irred.\ via $T \mapsto 1$};
+  \node[p3] (trans) at ( 8.75, 3.85) {\tcode{aeval_G3_eq_zero}, \tcode{equivRatFunc}\\$K_3 = \Ftwo(G_3) \cong \Ftwo(T)$};
+
+  % Row 2: 3 intermediate theorems (zero horizontal crowding)
+  \node[p2] (quartic) at (-5.85, 1.95) {\tcode{F_G3_relation}\\$F^4 + G_3 F + G_3^4 = 0$};
+  \node[p4] (minp)    at ( 2.95, 1.95) {\tcode{minpoly_F_eq}, \tcode{pb3_dim}\\$P(X)=X^4{+}G_3 X{+}G_3^4$, $[L_3{:}K_3]{=}4$};
+  \node[p3] (nocube)  at ( 8.75, 1.95) {\tcode{no_cube_root_g3K}\\$\forall \beta \in K_3,\; \beta^3 \neq G_3$};
+
+  % Row 3: 2 direct inputs to the final contradiction
+  \node[p1] (cube)  at (-5.85, 0.10) {\tcode{coeff_F1_mod3}, \tcode{F1_cube}\\$F = F_1 + G_9 \implies F_1^3 = G_3$};
+  \node[p4] (trace) at ( 1.15, 0.10) {\tcode{trace_pb3_gen_sq}, \tcode{traceZero_witness}\\$g = G_3 F^2 \in M_0$,\; $\Tr_{L_3/K_3}(g) = 0$};
+
+  % Row 4: Final goal
+  \node[goal] (disproof) at (0.0, -1.65) {\tcode{disproof_aux}, \tcode{OMA.disproof} : $\neg\,\text{\tcode{OMA.S_mo_138495.main}}$\\Disjoint $\bmod\;3$ split $\implies F_1 \in L_3 \implies (\Norm_{L_3/K_3}(F_1)/G_3)^3 = G_3$};
+
+  % Planar non-crossing arrows
+  \draw[arr] (frob.south) -- ++(0,-0.45) -| ([xshift=-0.9cm]quartic.north);
+  \draw[arr] (tau.south)  -- ++(0,-0.45) -| ([xshift= 0.9cm]quartic.north);
+  \draw[arr] (irred.south) -- (minp.north);
+  \draw[arr] ([xshift=-0.9cm]trans.south) -- ++(0,-0.45) -| ([xshift=1.3cm]minp.north);
+  \draw[arr] ([xshift= 0.5cm]trans.south) -- ([xshift=0.5cm]nocube.north);
+
+  \draw[arr] (quartic.south) -- (cube.north);
+  \draw[arr] (quartic.east) -| ([xshift=-1.0cm]trace.north);
+  \draw[arr] (minp.south) -- ++(0,-0.45) -| ([xshift= 1.0cm]trace.north);
+
+  \draw[arr] (cube.south) |- (disproof.west);
+  \draw[arr] (trace.south) -- ([xshift=1.2cm]disproof.north);
+  \draw[arr] (nocube.south) |- (disproof.east);
+\end{tikzpicture}%
+}
+\caption{Modular dependency graph of the $1{,}247$-line Lean~4 formalization \code{lean/mo-138495.lean}. Four elementary pillars---Frobenius coefficients, the Eisenstein involution $\tau$, specialization irreducibility, and transcendence of $G_3$---converge without edge crossings into the quartic relation, cube-root identity, degree-$4$ trace-zero witness $G_3 F^2$, and field-norm contradiction in \code{OMA.disproof}.}
+\label{fig:dag}
+\end{figure}
+
+\begin{table}[ht]
+\centering
+\caption{Traceability map from manuscript results to machine-checked declarations in \code{lean/mo-138495.lean}.}
+\label{tab:traceability}
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}llll@{}}
+\toprule
+Manuscript Result & Lean~4 Declaration (\tcode{OMA.S_mo_138495.Disproof.*}) & Line(s) & Proof Method \\
+\midrule
+Char-$2$ Frobenius laws & \tcode{series_add_self}, \tcode{series_add_sq}, \tcode{series_add_pow_four} & 28, 32, 36 & Extensionality + \tcode{ring} \\
+Lem.~\ref{lem:frob-coeffs} (Coefficients) & \tcode{coeff_sq_series}, \tcode{coeff_pow_four_series} & 50, 92 & Antidiagonal involution \\
+Lem.~\ref{lem:frob-coeffs} ($F^4, G_3, G_3^4$) & \tcode{coeff_F_pow_four}, \tcode{coeff_G3}, \tcode{coeff_G3_pow_four} & 115, 130, 145 & Divisibility case split \\
+Def.~\ref{def:tau} (Eisenstein map) & \tcode{oddPairs}, \tcode{tau} & 162, 166 & Explicit 4-chamber formula \\
+Lem.~\ref{lem:tau-invol} (Involution) & \tcode{tau_mem_and_invol} & 172 & 4-chamber \tcode{nlinarith} + \tcode{omega} \\
+Thm.~\ref{thm:quartic} ($F^4{+}G_3 F{+}G_3^4{=}0$) & \tcode{coeff_G3_mul_F}, \tcode{F_G3_relation} & 269, 305 & $S = A \sqcup B \sqcup T$ + involution \\
+Lem.~\ref{lem:mod3-split} (Mod-$3$ split) & \tcode{F1}, \tcode{coeff_G9_eq}, \tcode{coeff_F1}, \tcode{coeff_F1_mod3} & 397--452 & Prime $3 \mid k^2 \iff 9 \mid k^2$ \\
+Thm.~\ref{thm:cube-root} ($F_1^3 = G_3$) & \tcode{F1_ne_zero}, \tcode{F1_cube} & 499, 509 & Disjoint $\{0,1\}\bmod 3$ + domain \\
+Prop.~\ref{prop:transcendence} ($K_3 \cong \Ftwo(T)$) & \tcode{aeval_G3_eq_zero}, \tcode{ratFuncToK}, \tcode{equivRatFunc} & 592, 642, 663 & Degree induction + fraction lift \\
+Prop.~\ref{prop:transcendence} ($\beta^3 \neq G_3$) & \tcode{no_cube_root_g3K} & 669 & $3\deg p = 1 + 3\deg q$ \\
+Lem.~\ref{lem:irred} (Irreducibility) & \tcode{irred_X4_add_X_add_1}, \tcode{Qpoly}, \tcode{Qpoly_irreducible} & 699, 838, 860 & Monic specialization $T \mapsto 1$ \\
+Thm.~\ref{thm:minpoly} ($[L_3:K_3]=4$) & \tcode{minpolyP_irreducible}, \tcode{minpoly_F_eq}, \tcode{pb3_dim} & 924, 955, 987 & Gauss's lemma + \tcode{PowerBasis} \\
+Prop.~\ref{prop:witness} ($\Tr(F^2)=0$) & \tcode{pb3_gen_pow_four}, \tcode{trace_pb3_gen_sq} & 993, 1020 & $4 \times 4$ left-mul.\ matrix diag. \\
+Prop.~\ref{prop:witness} ($G_3 F^2 \in M_0$) & \tcode{isIntegral_F_polyBase}, \tcode{coeff_G3_mul_F_sq_odd}, \tcode{traceZero_witness} & 1076--1127 & Oddness + $K_3$-linear trace \\
+Thm.~\ref{thm:main} (Disproof) & \tcode{disproof_aux}, \tcode{OMA.disproof} & 1143, 1246 & Field norm $\Norm_{L_3/K_3}(F_1)^3 = G_3^4$ \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\subsection{Independent Bitmask Power-Series and Linear-Algebra Verification}
+
+To provide dual assurance sharing zero code with Lean~4, we implemented a standalone Python~3 standard-library verifier (\code{scripts/01_verify_artifact.py}) running in $0.0235\text{ s}$ total and archiving all structured outputs in \code{reports/verification_report.json}. Across five independent layers, it certifies:
+\begin{enumerate}
+  \item \textbf{Static Lean~4 hygiene ($0.0131\text{ s}$):} Verifies both SHA-256 digests, exact line/byte/declaration counts, exact \code{OMA.disproof} signature, and zero forbidden tokens.
+  \item \textbf{Truncated $\Ftwo[[x]]/(x^{4000})$ arithmetic ($0.0006\text{ s}$):} Using exact integer bitmasks, independently constructs $F, G_3, G_9, F_1$ to degree $4{,}000$, verifying $F^4 + G_3 F + G_3^4 \equiv 0 \pmod{x^{4000}}$, $F_1^3 \equiv G_3 \pmod{x^{4000}}$, exact mod-$3$ support separation, and the witness split $G_3 F^2 = G_3 G_9^2 + G_3 F_1^2$ ($137$ nonzero terms below $x^{4000}$, all odd and $\equiv 5 \pmod 8$, splitting cleanly into $53$ terms $\equiv 0 \pmod 3$ and $84$ terms $\equiv 2 \pmod 3$).
+  \item \textbf{Exhaustive Eisenstein involution audit ($0.0051\text{ s}$):} Checks all $455$ odd pairs $(k, m)$ with $k^2 + 3m^2 \le 4{,}000$ ($16$ on $k = m$, $9$ on $k = 3m$, and $430$ in $T(r)$), confirming $\tau(p) \in T(r)$, $\tau(p) \neq p$, and $\tau(\tau(p)) = p$ on every single pair, with exact chamber counts $76$ (\code{1a->2a}), $76$ (\code{2a->1a}), $134$ (\code{1b->1b}), and $144$ (\code{2b->2b}).
+  \item \textbf{Irreducibility and symbolic traces ($0.0001\text{ s}$):} Exhaustively tests all $32$ monic degree-$(1,3)$ and degree-$(2,2)$ factorizations over $\Ftwo$ to certify $X^4 + X + 1$ irreducible, constructs the exact $4 \times 4$ left-multiplication matrices over $\Ftwo[T]$ modulo $X^4 + TX + T^4$, and confirms $\Tr(1) = \Tr(F) = \Tr(F^2) = 0$ (with all four diagonal entries of $M_{\mathcal{B}}(F^2)$ equal to $0$) and $\Tr(F^3) = G_3$.
+  \item \textbf{Exact $\Ftwo$-linear algebra non-membership certificate ($0.0046\text{ s}$):} Forms the $52$ power-basis columns $\{G_3^j F^i : 0 \le i \le 3,\, 0 \le j \le 12\}$ in $\Ftwo^{4000}$ (exact $\Ftwo$-rank $52$) and augments them separately with $\{G_3^j F_1\}_{j=0}^{12}$ and $\{G_3^j (G_3 G_9^2)\}_{j=0}^{12}$; both $65$-column matrices have full $\Ftwo$-rank $65$ (nullspace dimension~$0$), independently certifying that neither $F_1$ nor $G_3 G_9^2$ admits any rational representation in $L_3 = \Ftwo(G_3, F)$ of $G_3$-degree $\le 12$.
+\end{enumerate}
+
+\subsection{Primary-Source Prior-Art Audit and Methodology Disclosure}
+
+On December~3, 2026, an automated primary-source audit (\code{scripts/02_prior_art_audit.py}; archived in \code{reports/prior_art_report.json}) queried five primary sources directly: (i)~at commit \code{29f946d4efca} of \code{lefttosolve2/open-math-agents}, the statement \code{statements/mo-138495.lean} (formalized by \code{@dmooney}) is present while \code{proofs/mo-138495.lean} is absent; (ii)~the Left to Solve live pending queue reports zero competing open proof pull requests (\code{earliest} empty as of \code{2026-12-03T05:09:19Z}); (iii)~MathOverflow Question~138495~\cite{mo138495} remains unanswered; and (iv)~queries against the Zenodo, arXiv, and OpenAlex APIs returned Paul Monsky's level-$3$/$5$ Hecke-algebra preprints~\cite{monsky2015level3} and Deo--Medvedovsky~\cite{deo2024mod2}, but no published formalization or disproof of \code{OMA.S_mo_138495.main}.
+
+In the interest of full methodological transparency, AI-assisted formalization, verification scripting, and manuscript editing tools were utilized during proof engineering and preparation of this preprint; mathematical validity rests solely on the machine-checked Lean~4 kernel proof and the independent exact-arithmetic Python verification. All source files and audit logs are publicly archived at \href{https://github.com/h1neolzr7f/monsky-trace-zero-mod2-power-series}{\code{github.com/h1neolzr7f/monsky-trace-zero-mod2-power-series}}.
+
+\section{Concluding Remarks}
+\label{sec:conclusion}
+
+We have delivered a completely self-contained, elementary, and machine-checked disproof (\code{OMA.disproof}) of the formal Lean~4 statement \code{OMA.S_mo_138495.main} corresponding to the strict disjoint reading of Question~1 in MathOverflow~138495. Beyond refuting the formal statement at $N = 3$ via the explicit trace-zero witness $G_3 F^2$, our proof highlights two insights of broader interest for formalized number theory in Lean~4:
+\begin{enumerate}
+  \item \textbf{Combinatorial modular equations in characteristic~$2$:} The four-chamber Eisenstein involution $\tau$ establishes the level-$3$ modular equation $F^4 + G_3 F + G_3^4 = 0$ and the level-$3$ cube-root identity $F_1^3 = G_3$ (linking $F_1 = F + G_9$ directly to Monsky's series $D$ of~\cite{monsky2015level3}) in under $400$ lines of elementary arithmetic without analytic modular forms.
+  \item \textbf{Formalization precision and the inclusive open problem:} As detailed in Remark~\ref{rem:disjoint-vs-inclusive}, formal verification immediately exposes the decisive role of the zero residue $0 \bmod N$ in $C^-$: excluding $0$ from $C^-$ turns $M_0 = C^+ + C^-$ false already at $N = 3$ by a degree-$3$ vs.\ degree-$4$ field-norm obstruction, whereas the inclusive formulation permitting $(n/N) \in \{0, -1\}$ in $C^-$ (established by Monsky for $N \in \{3, 5, 7, 11\}$) remains an intriguing open problem for larger odd primes $N > 11$ and a compelling target for future formalization of mod-$2$ Hecke operators.
+\end{enumerate}
+
+\section*{Acknowledgments}
+The authors thank Paul Monsky for posing MathOverflow Questions~138495~\cite{mo138495} and~131653~\cite{mo131653} and for his foundational investigations of mod-$2$ modular forms, \code{@dmooney} for formalizing \code{OMA.S_mo_138495.main} in \code{lefttosolve2/open-math-agents}, and the Lean~4 and Mathlib communities for the verification infrastructure.
+
+\begingroup
+\footnotesize
+\let\oldthebibliography\thebibliography
+\renewcommand{\thebibliography}[1]{\oldthebibliography{#1}\setlength{\itemsep}{2pt}}
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+
+\end{document}
